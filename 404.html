@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Không tìm thấy trang | NutriLens Slides</title>
+  <meta name="theme-color" content="#0f172a">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 500px;
+      background-color: #f8fafc;
+      color: #0f172a;
+      border-radius: 18px;
+      padding: 32px;
+      border: 1px solid #cbd5e1;
+      text-align: center;
+      box-shadow: 0 24px 64px rgba(2, 6, 23, 0.45);
+    }
+    .code {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background-color: #f0fdfa;
+      border: 1px solid #99f6e4;
+      color: #0f766e;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: 24px; font-weight: 800; margin-bottom: 10px; }
+    p { font-size: 14.5px; line-height: 1.55; color: #475569; margin-bottom: 22px; }
+    .btn {
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 10px;
+      background-color: #0d9488;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .btn:hover { background-color: #0f766e; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <div class="code">404 • KHÔNG TÌM THẤY TRANG</div>
+      <h1>Đường dẫn không tồn tại</h1>
+      <p>Trang bạn vừa truy cập không có trên GitHub Pages của NutriLens. Hãy quay lại bộ Slide thuyết trình chính.</p>
+      <a id="homeLink" class="btn" href="https://hbaophan.github.io/ssrc-2-2026-IUH-slide/presentation/nutrilens-slides.html">Về Bộ Slide Thuyết Trình</a>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var prefix = window.location.pathname.indexOf("/ssrc-2-2026-IUH-slide/") === 0 ? "/ssrc-2-2026-IUH-slide/" : "/";
+      var link = document.getElementById("homeLink");
+      if (link) link.href = prefix + "presentation/nutrilens-slides.html";
+    })();
+  </script>
+</body>
+</html>

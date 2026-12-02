@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "AR-NutriLens Microservices Sequence Flow",
+    "subtitle": "End-to-End Interaction: Unity AR Client -> FastAPI AI -> Spring Boot Backend -> MySQL 8.0",
+    "output": "docs/diagrams/sequence-microservices-interaction.html",
+    "viewBox": [980, 960],
+    "animation": "trace",
+    "visual_preset": "signal-flow",
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    { "id": "client", "type": "frontend", "label": "Unity AR Client", "sublabel": "Mobile App / Depth" },
+    { "id": "ai", "type": "cloud", "label": "AI Service", "sublabel": "FastAPI YOLOv8-seg" },
+    { "id": "gateway", "type": "security", "label": "Security Guard", "sublabel": "Stateless JWT & RBAC" },
+    { "id": "core", "type": "backend", "label": "Nutrition Core", "sublabel": "Spring Boot Service" },
+    { "id": "db", "type": "database", "label": "MySQL Database", "sublabel": "meal_logs & food_items" }
+  ],
+  "segments": [
+    { "from": 140, "to": 270, "label": "1. Visual Segmentation & Mask Extraction" },
+    { "from": 280, "to": 610, "label": "2. Security Authentication & Nutrition Resolution" },
+    { "from": 620, "to": 850, "label": "3. Persistence, Target Checking & HUD Delivery" }
+  ],
+  "messages": [
+    { "from": "client", "to": "ai", "y": 180, "label": "POST /predict (RGB Image Frame)", "variant": "emphasis" },
+    { "from": "ai", "to": "client", "y": 240, "label": "200 OK (Polygon masks, class_id, bbox)", "variant": "return" },
+    { "from": "client", "to": "gateway", "y": 320, "label": "POST /api/v1/meals/log (Bearer JWT + Volume DTO)", "variant": "emphasis" },
+    { "from": "gateway", "to": "core", "y": 380, "label": "Validated Payload (UserPrincipal + RequestDTO)", "variant": "emphasis" },
+    { "from": "core", "to": "db", "y": 440, "label": "SELECT * FROM food_items WHERE id = ?", "variant": "default" },
+    { "from": "db", "to": "core", "y": 490, "label": "food metadata (density g/cm3, cal/100g, macros)", "variant": "return" },
+    { "from": "core", "to": "db", "y": 550, "label": "SELECT * FROM nutrition_targets WHERE user_id = ?", "variant": "default" },
+    { "from": "db", "to": "core", "y": 600, "label": "user daily goals (calorie limit, max sodium/sugar)", "variant": "return" },
+    { "from": "core", "to": "db", "y": 660, "label": "INSERT INTO meal_logs + meal_log_items", "variant": "emphasis" },
+    { "from": "db", "to": "core", "y": 710, "label": "200 OK (Persisted mealLogId)", "variant": "return" },
+    { "from": "core", "to": "gateway", "y": 760, "label": "MealLogResponseDTO (Macro breakdown & warnings)", "variant": "return" },
+    { "from": "gateway", "to": "client", "y": 810, "label": "201 Created (HTTP Response with Macro Data)", "variant": "return" }
+  ],
+  "activations": [
+    { "participant": "client", "from": 170, "to": 820, "type": "frontend" },
+    { "participant": "ai", "from": 175, "to": 245, "type": "cloud" },
+    { "participant": "gateway", "from": 315, "to": 815, "type": "security" },
+    { "participant": "core", "from": 375, "to": 765, "type": "backend" },
+    { "participant": "db", "from": 435, "to": 495, "type": "database" },
+    { "participant": "db", "from": 545, "to": 605, "type": "database" },
+    { "participant": "db", "from": 655, "to": 715, "type": "database" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Low Latency Edge AI",
+      "items": [
+        "FastAPI delivers high-throughput inference via optimized YOLOv8n-seg",
+        "Raw image payload transferred via efficient multipart/form-data",
+        "Returns normalized polygon coordinates directly mapped to AR screen pixels"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Deterministic Mass Calculation",
+      "items": [
+        "Volume (cm3) calculated on device via depth buffer raycasting",
+        "Backend applies physical density coefficients (g/cm3) to obtain true food mass",
+        "Calculates exact macronutrient values (Protein, Carbs, Fat, Fiber, Sodium)"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Zero-Trust RBAC & Ownership",
+      "items": [
+        "Stateless JWT extracted and validated at Spring Security filter",
+        "Prevents IDOR: Authenticated user principal strictly bound to meal log owner",
+        "Daily limits evaluated in real-time, triggering nutritional warnings if exceeded"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NutriLens — Bộ Slide Thuyết Trình &amp; Demo Hệ Thống</title>
+  <meta name="description" content="Bộ slide thuyết trình tương tác AR-NutriLens: Thị giác máy tính YOLOv8-seg, ước lượng thể tích 3D, Microservices Kafka CQRS và Hybrid RAG 4 lớp Guardrails.">
+  <meta name="theme-color" content="#0f172a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NutriLens — Bộ Slide Thuyết Trình &amp; Demo Hệ Thống">
+  <meta property="og:description" content="15 Slides tương tác + Sơ đồ Kiến trúc &amp; Tuần tự Microservices AR-NutriLens (SSRC 2026 IUH).">
+  <meta property="og:image" content="https://hbaophan.github.io/ssrc-2-2026-IUH-slide/presentation/assets/app-icon-512.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/app-icon-512.png">
+  <link rel="apple-touch-icon" href="assets/app-icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="nutrilens-slides.css">
+</head>
+<body>
+  <div class="deck-progress-track" aria-hidden="true">
+    <div id="progressFill" class="deck-progress-fill"></div>
+  </div>
+
+  <main id="deckStage" class="deck-stage">
+    <div id="deckCanvas" class="deck-canvas">
+
+      <!-- SLIDE 01: COVER -->
+      <section class="slide slide-cover is-active" data-title="Trang Bìa — NutriLens Ecosystem" data-note="Chào hội đồng và khán giả. Hôm nay nhóm xin trình bày đề tài NutriLens (AR-NutriLens) — hệ sinh thái nhận diện thực phẩm thông minh, ước lượng thể tích và tư vấn dinh dưỡng an toàn lâm sàng vận hành trên kiến trúc Event-Driven Microservices và tên miền thực tế nutrilen.app.">
+        <div class="cover-hero">
+          <div>
+            <h1 class="cover-title">Nutri<span>Lens</span></h1>
+            <p class="cover-lead">
+              Hệ sinh thái Nhận diện Thực phẩm, Ước lượng Thể tích &amp; Tư vấn Dinh dưỡng Lâm sàng Cá nhân hóa trên kiến trúc Microservices.
+            </p>
+            <div class="cover-meta-grid">
+              <div class="card-subtle">
+                <div class="card-title">
+                  <svg class="icon" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                  Unity 6 Mobile Client
+                </div>
+                <p class="card-text">Quét Camera thời gian thực, tính BMR/TDEE, Nhật ký &amp; Trợ lý NutriBot.</p>
+              </div>
+              <div class="card-subtle">
+                <div class="card-title">
+                  <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                  NutriLens Admin Web Portal
+                </div>
+                <p class="card-text">Quản trị CSDL món ăn, hậu kiểm khẩu phần &amp; kiểm toán phiên bảo mật.</p>
+              </div>
+              <div class="card-subtle">
+                <div class="card-title">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                  Spring Boot Microservices
+                </div>
+                <p class="card-text">Java 21 Virtual Threads, RestClient, Kafka KRaft CQRS &amp; Zipkin 3.</p>
+              </div>
+              <div class="card-subtle">
+                <div class="card-title">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                  AI Service (FastAPI)
+                </div>
+                <p class="card-text">YOLOv8-seg bóc tách món Việt &amp; Hybrid RAG tích hợp 4 lớp Guardrails.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="cover-visual-panel">
+            <img class="cover-app-icon" src="assets/app-icon-512.png" alt="Logo ứng dụng NutriLens">
+            <div>
+              <div class="card-title" style="justify-content:center;">Production Ecosystem</div>
+            </div>
+            <div class="cover-domain-pill">nutrilen.app</div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="slide-footer-brand"><span class="footer-dot"></span><span>NutriLens / AR-NutriLens • Tài liệu Thuyết trình Hiện hành</span></div>
+          <div>Phím <span class="mono">S</span> mở Lời thoại • <span class="mono">G</span> xem Toàn bộ • Click ảnh để Phóng to</div>
+        </footer>
+      </section>
+
+      <!-- SLIDE 02: PROBLEM STATEMENT -->
+      <section class="slide" data-title="Đặt Vấn Đề &amp; Bài Toán Thực Tiễn" data-note="Theo dõi dinh dưỡng cá nhân gặp 3 nút thắt lớn: thứ nhất là nhập tay từng gram nguyên liệu gây mệt mỏi; thứ hai là món Việt mang tính phức hợp cao như Bún Bò Huế hay Cơm Tấm nên khó ước lượng khẩu phần chính xác; thứ ba là các app đếm calo thông thường không cảnh báo khi người dùng có bệnh lý nền như Gout hay dị ứng thực phẩm.">
+        <header class="slide-header">
+          <div>
+            <h2 class="slide-title">Đặt Vấn Đề &amp; 3 Nút Thắt Theo Dõi Dinh Dưỡng</h2>
+            <p class="slide-subtitle">Khoảng trống giữa các ứng dụng ghi chép calo truyền thống và nhu cầu ăn uống an toàn lâm sàng tại Việt Nam</p>
+          </div>
+          <span class="slide-badge">Bài toán Thực tiễn</span>
+        </header>
+
+        <div class="slide-body">
+          <div class="grid-3">
+            <article class="card stack-md">
+              <div class="icon-box icon-box-amber">
+                <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <h3 class="card-title">1. Nhập Liệu Thủ Công Chậm</h3>
+                <p class="card-text">Người dùng phải tìm tên từng món, cân đo nguyên liệu và nhập khối lượng bằng tay qua nhiều bước, dẫn tới tỷ lệ bỏ dở cao ngay trong tuần đầu.</p>
+              </div>
+              <div class="pill-row">
+                <span class="pill pill-amber">Ma sát trải nghiệm cao</span>
+              </div>
+            </article>
+
+            <article class="card stack-md">
+              <div class="icon-box icon-box-teal">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              </div>
+              <div>
+                <h3 class="card-title">2. Sai Số Khẩu Phần Món Việt</h3>
+                <p class="card-text">Các món phức hợp (Bún Bò Huế, Cơm Tấm, Phở) hoặc đĩa nhiều thực thể (2 quả trứng + rau củ) không thể áp một con số calo cứng từ ảnh 2D phẳng.</p>
+              </div>
+              <div class="pill-row">
+                <span class="pill pill-teal">Cần thể tích &amp; mật độ ρ</span>
+              </div>
+            </article>
+
+            <article class="card stack-md">
+              <div class="icon-box icon-box-rose">
+                <svg class="icon" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <div>
+                <h3 class="card-title">3. Thiếu Rào Cản Lâm Sàng</h3>
+                <p class="card-text">Ứng dụng đếm calo phổ thông thường chỉ cộng trừ năng lượng, bỏ qua xung đột bệnh lý nền (Gout/Purin, Tiểu đường) và nguy cơ dị ứng thực phẩm.</p>
+              </div>
+              <div class="pill-row">
+                <span class="pill pill-rose">Rủi ro sức khỏe tiềm ẩn</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="slide-footer-brand"><span class="footer-dot"></span><span>NutriLens Ecosystem</span></div>
+          <div>Slide 02 / 15</div>
+        </footer>
+      </section>
+
+      <!-- SLIDE 03: SOLUTION & 4 PILLARS -->
+      <section class="slide" data-title="Giải Pháp &amp; 4 Trụ Cột Hệ Sinh Thái" data-note="Để giải quyết 3 nút thắt trên, NutriLens kết hợp 4 trụ cột liên ngành thành một vòng khép kín: Thị giác máy tính YOLOv8-seg tách từng đối tượng; Hình học thể tích &amp; sinh lý học quy đổi sang gam, calo và cảnh báo bệnh lý; Nền tảng Event-Driven Microservices đồng bộ tức thì; và Hybrid RAG NutriBot tư vấn cá nhân hóa có kiểm soát Guardrails.">
+        <header class="slide-header">
+          <div>
+            <h2 class="slide-title">Giải Pháp Toàn Diện: 4 Trụ Cột Liên Ngành</h2>
+            <p class="slide-subtitle">Khép kín từ ống kính Camera tới phân tích thể tích, đồng bộ sự kiện phân tán và tư vấn lâm sàng</p>
+          </div>
+          <span class="slide-badge">Ecosystem Overview</span>
+        </header>
+
+        <div class="slide-body stack-md">
+          <div class="grid-4">
+            <div class="card stack-sm">
+              <span class="step-badge">01</span>
+              <h3 class="card-title">Thị Giác Máy Tính</h3>
+              <p class="card-text"><span class="mono">YOLOv8-seg</span> phân đoạn mặt nạ từng thực thể và đếm đa đối tượng (<span class="mono">2x Trứng</span>) trên <strong>14 món Việt + 16 món ăn Eat Clean</strong>.</p>
+            </div>
+            <div class="card stack-sm">
+              <span class="step-badge">02</span>
+              <h3 class="card-title">Thể Tích &amp; Lâm Sàng</h3>
+              <p class="card-text">Tích phân Riemann ước lượng <span class="mono">V (cm³)</span>, nhân mật độ riêng <span class="mono">ρ</span> ra khối lượng, kết hợp Mifflin-St Jeor, WHO <span class="mono">g/kg</span> &amp; lọc bệnh lý.</p>
+            </div>
+            <div class="card stack-sm">
+              <span class="step-badge">03</span>
+              <h3 class="card-title">Microservices &amp; CQRS</h3>
+              <p class="card-text">4 Spring Boot service (<span class="mono">Java 21 VT</span>) giao tiếp qua <span class="mono">RestClient</span>, đồng bộ bất đồng bộ bằng <span class="mono">Kafka 3.8 KRaft</span> và Redis Read Model.</p>
+            </div>
+            <div class="card stack-sm">
+              <span class="step-badge">04</span>
+              <h3 class="card-title">Hybrid RAG NutriBot</h3>
+              <p class="card-text">Kết hợp ngữ cảnh bữa ăn hằng ngày, kho tri thức dinh dưỡng lâm sàng, danh mục món sống lọc dị ứng và <strong>4 lớp Guardrails</strong> chống sai lệch AI.</p>
+            </div>
+          </div>
+
+          <div class="card-teal grid-2" style="align-items:center;">
+            <div>
+              <div class="card-title">Trải Nghiệm Đa Kênh Đồng Bộ Thời Gian Thực</div>
+              <p class="card-text">Mọi lần quét món ăn hoặc uống nước trên Unity 6 Mobile Client kích hoạt sự kiện bất đồng bộ để cập nhật đồng thời Dashboard cá nhân và Cổng quản trị NutriLens.</p>
+            </div>
+            <div class="pill-row" style="justify-content:flex-end;">
+              <span class="pill">Unity 6 Android / iOS</span>
+              <span class="pill">ReactJS NutriLens Admin</span>
+              <span class="pill pill-teal">Zero-Trust Security</span>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="slide-footer-brand"><span class="footer-dot"></span><span>NutriLens Ecosystem</span></div>
+          <div>Slide 03 / 15</div>
+        </footer>
+      </section>
+
+      <!-- SLIDE 04: PILLAR 01 — COMPUTER VISION YOLOV8-SEG -->
+      <section class="slide" data-title="Trụ Cột 01: Thị Giác Máy Tính (YOLOv8-seg)" data-note="Bắt đầu từ Trụ cột 01 — Thị giác Máy tính: mô hình YOLOv8-seg sử dụng các Prototype Masks theo kiến trúc YOLACT để phân đoạn từng thực thể món ăn riêng biệt (ví dụ đếm được 2 quả trứng trên cùng một đĩa). Hệ thống hiện nhận diện đồng thời 30 lớp thực phẩm gồm 14 món ăn truyền thống Việt Nam và 16 món/nguyên liệu Eat Clean, kết hợp Early-Exit Rotation Check và Repeat Factor Sampling (RFS) để cân bằng độ nhạy cho các món ít mẫu.">
+        <header class="slide-header">
+          <div>
+            <h2 class="slide-title">Thị Giác Máy Tính <span class="mono">YOLOv8-seg</span>: 14 Món Việt + 16 Eat Clean</h2>
+            <p class="slide-subtitle">YOLACT Prototype Masks • Đếm đa thực thể • Early-Exit Rotation &amp; Repeat Factor Sampling (RFS)</p>
+          </div>
+          <span class="slide-badge">Trụ cột 01 • Computer Vision</span>
+        </header>
+
+        <div class="slide-body">
+          <div class="split-45-55">
+            <div class="stack-sm" style="justify-content:center;">
+              <div class="card">
+                <h3 class="card-title">Phân Đoạn Đa Thực Thể (YOLACT)</h3>
+                <ul class="clean-list">
+                  <li>Sinh hệ số tổ hợp tuyến tính trên <em>Prototype Masks</em> giúp tách ranh giới từng miếng thịt, trứng, bát canh thay vì 1 khung bao duy nhất.</li>
+                  <li><strong>Đếm thực thể &amp; Tổng hợp nhóm:</strong> Gom các vùng cùng mã món thành đơn vị trực quan (VD: <span class="mono">2x Trứng Gà Luộc</span>).</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3 class="card-title">Tối Ưu Góc Xoay &amp; Cân Bằng Dữ Liệu (RFS)</h3>
+                <ul class="clean-list">
+                  <li><strong>Early-Exit Rotation Check:</strong> Kiểm tra và bù góc xoay ảnh trên thiết bị di động trước khi suy luận, dừng sớm ngay khi đạt độ tin cậy chuẩn.</li>
+                  <li><strong>Repeat Factor Sampling (RFS):</strong> Nhân bản có trọng số tập huấn luyện kết hợp hiệu chỉnh ngưỡng theo nhóm giúp nhận diện đồng đều cả <strong>30 lớp</strong>.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="catalog-board">
+              <div class="catalog-group">
+                <div class="catalog-group-head">
+                  <h3 class="card-title" style="margin-bottom:0;">14 Món Ăn Truyền Thống Việt Nam</h3>
+                  <span class="pill pill-teal mono">Classes 00–13</span>
+                </div>
+                <div class="catalog-chip-grid">
+                  <span class="food-chip">Bánh Cuốn</span>
+                  <span class="food-chip">Bánh Giò</span>
+                  <span class="food-chip">Bánh Mì</span>
+                  <span class="food-chip">Bún Bò Huế</span>
+                  <span class="food-chip">Bún Chả Hà Nội</span>
+                  <span class="food-chip">Bún Đậu Mắm Tôm</span>
+                  <span class="food-chip">Bún Thịt Nướng</span>
+                  <span class="food-chip">Cháo Lòng</span>
+                  <span class="food-chip">Cốm Dẹp</span>
+                  <span class="food-chip">Cơm Tấm</span>
+                  <span class="food-chip">Cơm Rang</span>
+                  <span class="food-chip">Phở Bò</span>
+                  <span class="food-chip">Gỏi Cuốn</span>
+                  <span class="food-chip">Xôi</span>
+                </div>
+              </div>
+
+              <div class="catalog-group">
+                <div class="catalog-group-head">
+                  <h3 class="card-title" style="margin-bottom:0;">16 Món &amp; Nguyên Liệu Eat Clean</h3>
+                  <span class="pill mono">Classes 14–29</span>
+                </div>
+                <div class="catalog-chip-grid">
+                  <span class="food-chip food-chip-clean">Trứng Gà Luộc</span>
+                  <span class="food-chip food-chip-clean">Cà Rốt</span>
+                  <span class="food-chip food-chip-clean">Ức Gà Áp Chảo</span>
+                  <span class="food-chip food-chip-clean">Bông Cải Xanh</span>
+                  <span class="food-chip food-chip-clean">Dưa Chuột</span>
+                  <span class="food-chip food-chip-clean">Khoai Lang Luộc</span>
+                  <span class="food-chip food-chip-clean">Đậu Phụ Luộc</span>
+                  <span class="food-chip food-chip-clean">Tôm Luộc</span>
+                  <span class="food-chip food-chip-clean">Cơm Trắng</span>
+                  <span class="food-chip food-chip-clean">Thịt Heo Nướng</span>
+                  <span class="food-chip food-chip-clean">Cam Tươi</span>
+                  <span class="food-chip food-chip-clean">Chuối Tiêu</span>
+                  <span class="food-chip food-chip-clean">Táo Đỏ</span>
+                  <span class="food-chip food-chip-clean">Cơm Dừa</span>
+                  <span class="food-chip food-chip-clean">Sữa Chua</span>
+                  <span class="food-chip food-chip-clean">Dưa Hấu</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="slide-footer-brand"><span class="footer-dot"></span><span>FastAPI AI Service (:8000) • yolov8_vietfood_seg.pt (30 Classes)</span></div>
+          <div>Slide 04 / 15</div>
+        </footer>
+      </section>
+
+      <!-- SLIDE 05: PILLAR 02 — VOLUMETRIC MATH & CLINICAL NUTRITION -->
+      <section class="slide" data-title="Trụ Cột 02: Thể Tích, Sinh Lý &amp; An Toàn Lâm Sàng" data-note="Tiếp theo là Trụ cột 02 — Thể tích và Lâm sàng: từ mặt nạ pixel của YOLOv8-seg, hệ thống tính thể tích thực phẩm theo phép xấp xỉ tích phân Riemann, nhân với khối lượng riêng ρ (lưu trong Nutrition DB cho từng món như 0.95 hoặc 1.05 g/cm³) để ra khối lượng gram và năng lượng chính xác. Song song đó, hệ thống tính BMR/TDEE bằng phương trình Mifflin-St Jeor, phân bổ đạm g/kg chuẩn WHO, quy đổi phút vận động METs và kích hoạt cảnh báo bệnh lý nền.">
+        <header class="slide-header">
+          <div>
+            <h2 class="slide-title">Toán Học Thể Tích, Sinh Lý &amp; An Toàn Lâm Sàng</h2>
+            <p class="slide-subtitle">Từ mặt nạ pixel → thể tích <span class="mono">cm³</span> → khối lượng <span class="mono">gam</span> → cá nhân hóa mục tiêu &amp; rào cản bệnh lý</p>
+          </div>
+          <span class="slide-badge">Trụ cột 02 • Domain Science</span>
+        </header>
+
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                1. Tích Phân Thể Tích Riemann &amp; Mật Độ ρ
+              </div>
+              <div class="formula-box">V = Σ (h_slice · Area_mask) &nbsp;→&nbsp; M = V × ρ</div>
+              <p class="card-text">Chuyển đổi vùng mask pixel thành thể tích <span class="mono">cm³</span>, sau đó nhân mật độ riêng <span class="mono">ρ (g/cm³)</span> đặc thù từng món (VD: Bún Bò Huế <span class="mono">409 cm³ → 450 gam</span>).</p>
+            </div>
+
+            <div class="card">
+              <div class="card-title">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                2. Mifflin-St Jeor &amp; Mục Tiêu Năng Lượng
+              </div>
+              <div class="formula-box">BMR = 10W + 6.25H - 5A + s &nbsp;→&nbsp; TDEE = BMR × AF</div>
+              <p class="card-text">Tính tự động qua Onboarding 4 bước theo giới tính, tuổi, cân nặng, chiều cao và hệ số vận động, rồi điều chỉnh theo mục tiêu Giảm cân / Duy trì / Tăng cân.</p>
+            </div>
+
+            <div class="card">
+              <div class="card-title">
+                <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                3. Đạm Chuẩn WHO (g/kg) &amp; Quy Đổi METs
+              </div>
+              <div class="formula-box">Calories_burn = (MET × 3.5 × W / 200) × t_phút</div>
+              <p class="card-text">Tính phân bổ Protein theo trọng lượng cơ thể chuẩn WHO và trực quan hóa năng lượng món ăn thành phút vận động thực tế (Chạy <span class="mono">54 phút</span> / Đi bộ <span class="mono">108 phút</span>).</p>
+            </div>
+
+            <div class="card-rose">
+              <div class="card-title" style="color:#991b1b;">
+                <svg class="icon" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                4. Rào Cản Bệnh Lý Nền &amp; Dị Ứng
+              </div>
+              <div class="formula-box" style="background:#ffffff; border-color:var(--border-rose); color:#991b1b;">Profile(Gout, Allergies) ∩ Food_Tags ≠ ∅ ⇒ Alert</div>
+              <p class="card-text">Đối soát ngay khi quét xong: cảnh báo đỏ/cam khi thành phần xung đột (VD: Bệnh Gout gặp nước hầm xương/thịt đỏ giàu Purin trong Bún Bò Huế).</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="slide-footer-brand"><span class="footer-dot"></span><span>Volumetric Estimator • Clinical Nutrition Engine</span></div>
+          <div>Slide 05 / 15</div>
+        </footer>
+      </section>
+
+      <!-- SLIDE 06: PILLAR 03A — DISTRIBUTED ARCHITECTURE -->
+      <section class="slide" data-title="Trụ Cột 03: Kiến Trúc Event-Driven Microservices" data-note="Chuyển sang Trụ cột 03 — Nền tảng Microservices, Dữ liệu và Bảo mật: Caddy 2.8 lo Auto-HTTPS cho nutrilen.app và api.nutrilen.app; Spring Cloud Gateway làm điểm gác xác thực JWT, Blacklist Redis và Rate Limiting; 4 dịch vụ Spring Boot chạy Java 21 Virtual Threads kết nối nội bộ qua LoadBalanced RestClient (bọc Resilience4j Circuit Breaker) và đồng bộ trạng thái qua Apache Kafka 3.8 KRaft; toàn bộ dấu vết đi qua Zipkin 3.">
+        <header class="slide-header">
+          <div>
+            <h2 class="slide-title">Kiến Trúc Phân Tán Event-Driven Microservices</h2>
+            <p class="slide-subtitle">Trụ cột 03 • Edge TLS Caddy 2.8 • API Gateway • Java 21 Virtual Threads • Apache Kafka 3.8 KRaft CQRS</p>
+          </div>
+          <div class="pill-row">
+            <a class="action-link" href="../diagrams/workflow-core-business.html" target="_blank" rel="noopener">Mở Sơ đồ Luồng (Archify)</a>
+            <a class="action-link" href="../diagrams/sequence-microservices-interaction.html" target="_blank" rel="noopener">Mở Sequence Trace</a>
+          </div>
+        </header>
+
+        <div class="slide-body">
+          <div class="split-45-55">
+            <div class="stack-sm" style="justify-content:center;">
+              <div class="card">
+                <h3 class="card-title">Edge Proxy &amp; Routing Lớp Ngoài</h3>
+                <ul class="clean-list">
+                  <li><strong>Caddy 2.8:</strong> Auto-HTTPS Let's Encrypt phân tách <span class="mono">nutrilen.app</span> (Web) và <span class="mono">api.nutrilen.app</span> (Gateway <span class="mono">:8080</span>).</li>
+                  <li><strong>API Gateway + Eureka:</strong> Xác thực chữ ký JWT, kiểm tra <span class="mono">Redis Blacklist</span> &amp; <em>Token Bucket Rate Limit</em>.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3 class="card-title">Lõi Xử Lý Song Song &amp; Giao Tiếp</h3>
+                <ul class="clean-list">
+                  <li><strong>Java 21 Virtual Threads (JEP 444):</strong> Không chặn luồng OS khi chờ I/O từ FastAPI AI (<span class="mono">:8000</span>) hay MySQL.</li>
+                  <li><strong>LoadBalanced Spring RestClient + Resilience4j:</strong> Giao tiếp đồng bộ giữa các microservice thông qua RestClient nội bộ, tích hợp Circuit Breaker chống lỗi dây chuyền.</li>
+                  <li><strong>Kafka 3.8 KRaft + Zipkin 3:</strong> Phát sự kiện CQRS tại pha <span class="mono">AFTER_COMMIT</span> và truy vết end-to-end.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="visual-frame" data-zoom-src="assets/diagram_architecture.png" data-zoom-caption="Kiến trúc Phân tán Event-Driven Microservices NutriLens">
+              <img src="assets/diagram_architecture.png" alt="Sơ đồ Kiến trúc Microservices NutriLens">
+              <div class="visual-caption">
+                <span>Sơ đồ Kiến trúc Cụm Microservices Hiện hành</span>
+                <span class="zoom-hint">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                  Phóng to
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="slide-footer-brand"><span class="footer-dot"></span><span>Spring Boot 3.4 • Java 21 • Apache Kafka 3.8 KRaft</span></div>
+          <div>Slide 06 / 15</div>
+        </footer>
+      </section>
+
+      <!-- SLIDE 07: PILLAR 03B — DISTRIBUTED DATA & TWO-TIER STORAGE -->
+      <section class="slide" data-title="Trụ Cột 03: Dữ Liệu Phân Tán &amp; Lưu Trữ Đa Tầng" data-note="Trong Trụ cột 03, mỗi microservice sở hữu schema MySQL 8.0 độc lập hoàn toàn qua Flyway V1 đến V5. Ở nghiệp vụ bữa ăn, hệ thống lưu Immutable Snapshot để tránh lịch sử người dùng bị biến dạng nếu admin chỉnh sửa thông số món ăn về sau, kết hợp Atomic Upsert cho bảng nước uống. Đối với Chatbot NutriBot, dữ liệu hội thoại lưu 2 tầng: Redis L1 TTL 24 giờ đạt tốc độ dưới 1 mili-giây và MySQL L2 để lưu trữ dài hạn.">
+        <header class="slide-header">
+          <div>
+            <h2 class="slide-title">Tổ Chức Dữ Liệu Phân Tán &amp; Lưu Trữ Đa Tầng</h2>
+            <p class="slide-subtitle">Database-per-Service (Flyway V1–V5) • Immutable Snapshot • Two-Tier Chat Persistence</p>
+          </div>
+          <span class="slide-badge">Trụ cột 03 • Data Engineering</span>
+        </header>
+
+        <div class="slide-body">
+          <div class="split-50-50">
+            <div class="card stack-sm" style="justify-content:space-between;">
+              <div>
+                <h3 class="card-title">3 Schema Độc Lập &amp; Toàn Vẹn Nghiệp Vụ</h3>
+                <table class="mini-table" style="margin-top:8px;">
+                  <thead>
+                    <tr>
+                      <th>Schema</th>
+                      <th>Service &amp; Port</th>
+                      <th>Dữ liệu Cốt lõi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="mono">nutrilens_auth</td>
+                      <td>Auth <span class="mono">:8081</span></td>
+                      <td>Users, Profiles, Refresh Tokens, Audit Logs</td>
+                    </tr>
+                    <tr>
+                      <td class="mono">nutrilens_nutrition</td>
+                      <td>Nutrition <span class="mono">:8082</span></td>
+                      <td>30 Món ăn (mật độ ρ), 13 Tips lâm sàng</td>
+                    </tr>
+                    <tr>
+                      <td class="mono">nutrilens_meal</td>
+                      <td>Meal <span class="mono">:8083</span></td>
+                      <td>Meal Logs, Daily Water, Chat History L2</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="stack-sm">
+                <div class="card-subtle">
+                  <div class="card-title" style="font-size:14px;">Flyway Schema-as-Code (V1–V5)</div>
+                  <p class="card-text">Đồng bộ cấu trúc bảng &amp; seed data tự động khi khởi động backend, loại bỏ sai lệch môi trường thủ công.</p>
+                </div>
+                <div class="card-subtle">
+                  <div class="card-title" style="font-size:14px;">Immutable Snapshot &amp; Atomic Upsert</div>
+                  <p class="card-text">Đóng băng chỉ số dinh dưỡng tại thời điểm ăn và dùng <span class="mono">ON DUPLICATE KEY UPDATE</span> chống Race Condition khi cộng nước.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card stack-md">
+              <h3 class="card-title">Lưu Trữ Hội Thoại NutriBot 2 Tầng (Two-Tier)</h3>
+              <div class="tier-flow">
+                <div class="tier-node" style="background-color:var(--surface-teal-soft); border-color:var(--border-teal);">
+                  <div>
+                    <div class="card-title" style="font-size:14.5px; margin-bottom:2px;">Tầng L1: Redis Memory Cache</div>
+                    <p class="card-text">Truy xuất Sliding Window ngữ cảnh <span class="mono">&lt;1ms</span>, TTL <span class="mono">24h</span> theo <span class="mono">userId</span>.</p>
+                  </div>
+                  <span class="pill pill-teal mono">HOT CACHE</span>
+                </div>
+                <div class="tier-arrow">Write-Through Persistence + Rolling Summary (ngưỡng 6 cặp hội thoại)</div>
+                <div class="tier-node">
+                  <div>
+                    <div class="card-title" style="font-size:14.5px; margin-bottom:2px;">Tầng L2: MySQL 8.0 Persistence</div>
+                    <p class="card-text">Bảng <span class="mono">chat_sessions</span> &amp; <span class="mono">chat_messages</span> phục hồi tức thì khi cache hết hạn.</p>
+                  </div>
+                  <span class="pill mono">DURABLE DB</span>
+                </div>
+                <div class="tier-node" style="background-color:var(--surface-subtle);">
+                  <div>
+                    <div class="card-title" style="font-size:14.5px; margin-bottom:2px;">CQRS Read Model (Redis)</div>
+                    <p class="card-text">Lưu lịch sử quét gần nhất (<span class="mono">Anti-Repeat</span>) từ Kafka để trang chủ gợi ý món mới.</p>
+                  </div>
+                  <span class="pill">EVENT SYNC</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="slide-footer-brand"><span class="footer-dot"></span><span>MySQL 8.0 Cluster (:3308–3310) • Redis • Flyway Migrations</span></div>
+          <div>Slide 07 / 15</div>
+        </footer>
+      </section>
+
+      <!-- SLIDE 08: PILLAR 03C — ZERO-TRUST SECURITY -->
+      <section class="slide" data-title="Trụ Cột 03: Bảo Mật Zero-Trust &amp; Kiểm Toán Phiên" data-note="Hoàn thiện lớp bảo vệ cho Trụ cột 03 là mô hình Zero-Trust đầy đủ: API Gateway kiểm tra chữ ký Access JWT, đối soát Redis Blacklist bằng mã định danh jti và áp Token Bucket Rate Limiting. Ở tầng Auth Service, Refresh Token được xoay vòng theo từng lần dùng và băm SHA-256 trong CSDL; nếu phát hiện tái sử dụng token cũ (Replay Attack theo RFC 9700) hay người dùng đổi mật khẩu, toàn bộ phiên trên mọi thiết bị bị thu hồi tức thì và ghi nhận vào login_audit_logs.">
+        <header class="slide-header">
+          <div>
+            <h2 class="slide-title">Bảo Mật Zero-Trust, Xác Thực &amp; Kiểm Toán Phiên</h2>
+            <p class="slide-subtitle">Access JWT + Rotating Refresh Token (RFC 9700) • Redis Blacklist • Strict RBAC &amp; Anti-IDOR</p>
+          </div>
+          <span class="slide-badge">Trụ cột 03 • Security</span>
+        </header>
+
+        <div class="slide-body stack-md">
+          <div class="step-flow-4">
+            <div class="card stack-sm">
+              <span class="step-badge">1</span>
+              <h3 class="card-title">Xác Thực 2 Token</h3>
+              <p class="card-text">Cấp phát <strong>Access JWT</strong> ngắn hạn kèm <strong>Refresh Token</strong> xoay vòng băm <span class="mono">SHA-256</span> lưu cùng tên thiết bị (<span class="mono">X-Device-Name</span>).</p>
+            </div>
+            <div class="card stack-sm">
+              <span class="step-badge">2</span>
+              <h3 class="card-title">Gateway Bảo Vệ</h3>
+              <p class="card-text">Kiểm chữ ký HMAC-SHA256, tra cứu <span class="mono">Redis Blacklist</span> theo <span class="mono">jti</span> và siết lưu lượng bằng <em>Token Bucket Rate Limit</em>.</p>
+            </div>
+            <div class="card stack-sm">
+              <span class="step-badge">3</span>
+              <h3 class="card-title">RBAC &amp; Anti-IDOR</h3>
+              <p class="card-text">Cưỡng chế <span class="mono">ROLE_ADMIN</span> ở Web Portal; dịch vụ hậu phương chỉ tin tiêu đề <span class="mono">X-Auth-User-Id</span> đã xác thực, chống sửa ID trái phép.</p>
+            </div>
+            <div class="card stack-sm">
+              <span class="step-badge">4</span>
+              <h3 class="card-title">Kiểm Toán &amp; Thu Hồi</h3>
+              <p class="card-text">Ghi vết mọi sự kiện vào <span class="mono">login_audit_logs</span>; tự thu hồi toàn bộ chuỗi token khi phát hiện <em>Replay Attack</em> hoặc đổi mật khẩu.</p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card-subtle">
+              <div class="card-title" style="font-size:14.5px;">Phát Hiện Replay Attack (RFC 9700)</div>
+              <p class="card-text">Nếu Refresh Token đã xoay vòng bị gửi lại lần 2, hệ thống đánh dấu xâm nhập và vô hiệu hóa toàn bộ phiên của tài khoản.</p>
+            </div>
+            <div class="card-subtle">
+              <div class="card-title" style="font-size:14.5px;">Admin Remote Session Revocation</div>
+              <p class="card-text">Quản trị viên xem danh sách phiên đang chạy theo IP &amp; thiết bị (Android / Web) và thu hồi tức thời từ xa.</p>
+            </div>
+            <div class="card-subtle">
+              <div class="card-title" style="font-size:14.5px;">Chống XSS &amp; Chuẩn Hóa Đầu Vào</div>
+              <p class="card-text">Spring <span class="mono">@Valid</span> trên mọi DTO đầu vào; ReactJS render sạch, cấm <span class="mono">dangerouslySetInnerHTML</span> không qua DOMPurify.</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="slide-footer-brand"><span class="footer-dot"></span><span>Stateless JWT • SHA-256 Token Rotation • login_audit_logs</span></div>
+          <div>Slide 08 / 15</div>
+        </footer>
+      </section>
+
+      <!-- SLIDE 09: PILLAR 04 — HYBRID RAG NUTRIBOT & GUARDRAILS -->
+      <section class="slide" data-title="Trụ Cột 04: Hybrid RAG NutriBot &amp; 4 Lớp Guardrails" data-note="Khép lại 4 trụ cột là Trụ cột 04 — Trợ lý Hybrid RAG NutriBot: kết hợp đọc ngữ cảnh thời gian thực (mục tiêu TDEE, lượng nước và các bữa đã ăn trong ngày) với truy xuất nhanh kho tri thức dinh dưỡng lâm sàng cùng danh mục 30 món sống đã lọc sạch thành phần gây dị ứng. Toàn bộ luồng xử lý đi qua 4 lớp Guardrails kiểm soát đầu vào/đầu ra và có cơ chế dự phòng Multi-Model Failover + Offline Synthesizer đảm bảo không gián đoạn.">
+        <header class="slide-header">
+          <div>
+            <h2 class="slide-title">Trợ Lý Hybrid RAG &amp; 4 Lớp Guardrails</h2>
+            <p class="slide-subtitle">Ngữ cảnh thực • Tri thức lâm sàng (&lt;5ms) • Lọc dị ứng CSDL sống • Zero-Downtime Failover</p>
+          </div>
+          <span class="slide-badge">Trụ cột 04 • Clinical AI</span>
+        </header>
+
+        <div class="slide-body">
+          <div class="split-45-55">
+            <div class="stack-sm" style="justify-content:center;">
+              <div class="card">
+                <h3 class="card-title">Truy Xuất Song Song (Hybrid Retrieval)</h3>
+                <ul class="clean-list">
+                  <li><strong>Live Context:</strong> BMR/TDEE, calo còn lại, lượng nước và bữa đã ăn trong ngày.</li>
+                  <li><strong>Chỉ mục Tri thức &amp; Danh mục Sống (&lt;5ms):</strong> Truy hồi kiến thức y khoa &amp; 30 món ăn cập nhật từ CSDL (đồng bộ qua Redis <span class="mono">nutrilens:catalog:version</span>) đã lọc bỏ dị ứng.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3 class="card-title">4 Lớp Guardrails &amp; Độ Tin Cậy LLM</h3>
+                <ul class="clean-list">
+                  <li><strong>Lớp 1–2 (Input &amp; Scope):</strong> Chặn <em>Prompt Injection</em>, lộ bí mật hệ thống và câu hỏi ngoài phạm vi dinh dưỡng.</li>
+                  <li><strong>Lớp 3–4 (Prompt &amp; Output):</strong> Cưỡng chế trích xuất số liệu có căn cứ (Grounding) &amp; tóm tắt cuốn chiếu (<em>Rolling Summary</em>).</li>
+                  <li><strong>Multi-Model Failover:</strong> Tự chuyển sang <em>Offline Clinical Synthesizer</em> khi API hết hạn mức.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="visual-frame" data-zoom-src="assets/diagram_rag_pipeline.png" data-zoom-caption="Pipeline Thị giác &amp; Trợ lý Hybrid RAG 4-Layer Guardrails">
+              <img src="assets/diagram_rag_pipeline.png" alt="Sơ đồ Hybrid RAG và 4 lớp Guardrails">
+              <div class="visual-caption">
+                <span>Kiến trúc Hybrid RAG &amp; 4 Tầng Bảo vệ Lâm sàng</span>
+                <span class="zoom-hint">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                  Phóng to
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="slide-footer-brand"><span class="footer-dot"></span><span>Hybrid RAG Engine • 4-Layer Guardrails • Rolling Summary</span></div>
+          <div>Slide 09 / 15</div>
+        </footer>
+      </section>
+
+      <!-- SLIDE 10: UNITY MOBILE CLIENT PART 1 -->
+      <section class="slide" data-title="Unity 6 Mobile Client — Phần 1: Quét &amp; Lâm Sàng" data-note="Chuyển sang hình ảnh sản phẩm thực tế trên Unity 6 Mobile Client. Từ trái sang phải: Luồng Onboarding 4 bước đo sinh trắc và tự trả về báo cáo BMR/TDEE/Macro cá nhân hóa; Trang chủ Dashboard hiển thị đồng hồ calo, chuỗi ngày Streak, thanh uống nước; và điểm nhấn Camera Quét 1:1 nhận diện tô Bún Bò Huế đạt 90% độ tin cậy, ước lượng 409 cm³ (450g, 540 kcal) kèm khung cảnh báo Bệnh Gout ngay trên màn hình.">
+        <header class="slide-header">
+          <div>
+            <h2 class="slide-title">Unity 6 Mobile Client (1/2): Sinh Trắc &amp; Quét Lâm Sàng</h2>
+            <p class="slide-subtitle">Ảnh chụp thực tế luồng Onboarding 4 bước • Trang chủ Dashboard • Camera Quét + Cảnh báo Gout</p>
+          </div>
+          <div class="pill-row">
+            <button type="button" class="pill pill-btn" data-zoom-src="assets/mobile_login.jpg" data-zoom-caption="Màn hình Đăng nhập Unity 6 Mobile Client">Xem Màn hình Đăng nhập</button>
+          </div>
+        </header>
+
+        <div class="slide-body">
+          <div class="phone-grid-4">
+            <div class="phone-card" data-zoom-caption="Bước 3/4 Nhập Cân Nặng &amp; BMI Tạm Tính (22.5 • Chuẩn)">
+              <div class="phone-bezel">
+                <img src="assets/mobile_wizard_3.jpg" alt="Onboarding Bước 3/4">
+              </div>
+              <div class="phone-label">
+                <div class="phone-label-title">Onboarding Bước 3/4</div>
+                <div class="phone-label-desc">Thước cuộn <span class="mono">65.0 kg</span> • Tính BMI tức thì</div>
+              </div>
+            </div>
+
+            <div class="phone-card" data-zoom-caption="Báo cáo Thể trạng Hoàn tất (BMI 22.5, BMR 1,593, TDEE 2,468 kcal)">
+              <div class="phone-bezel">
+                <img src="assets/mobile_wizard_done.jpg" alt="Hoàn tất Onboarding">
+              </div>
+              <div class="phone-label">
+                <div class="phone-label-title">Báo Cáo Mifflin-St Jeor</div>
+                <div class="phone-label-desc">BMR <span class="mono">1,593</span> • TDEE <span class="mono">2,468 kcal</span> • WHO Macro</div>
+              </div>
+            </div>
+
+            <div class="phone-card" data-zoom-caption="Dashboard Trang chủ (1190 kcal, Streak 2 ngày, Nước 3,500/1,800 ml)">
+              <div class="phone-bezel">
+                <img src="assets/mobile_dashboard.jpg" alt="Dashboard Mobile">
+              </div>
+              <div class="phone-label">
+                <div class="phone-label-title">Dashboard Trung Tâm</div>
+                <div class="phone-label-desc">Gauge <span class="mono">1,190 kcal</span> • Streak <span class="mono">2</span> • Nước &amp; Gợi ý</div>
+              </div>
+            </div>
+
+            <div class="phone-card" data-zoom-caption="Quét Bún Bò Huế (90% • 409 cm³ • 540 kcal) + Cảnh báo Bệnh Gout">
+              <div class="phone-bezel">
+                <img src="assets/mobile_scanner_gout.jpg" alt="Camera Scanner Cảnh báo Gout">
+              </div>
+              <div class="phone-label">
+                <div class="phone-label-title">Camera Quét &amp; Cảnh Báo Gout</div>
+                <div class="phone-label-desc"><span class="mono">90% • 409 cm³ • 540 kcal</span> • Cảnh báo Purin</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="slide-footer-brand"><span class="footer-dot"></span><span>Unity 6 Android Client • Click từng màn hình để phóng to</span></div>
+          <div>Slide 10 / 15</div>
+        </footer>
+      </section>
+
+      <!-- SLIDE 11: UNITY MOBILE CLIENT PART 2 -->
+      <section class="slide" data-title="Unity 6 Mobile Client — Phần 2: Theo dõi &amp; NutriBot" data-note="Ở phần 2 của ứng dụng di động: Nhật ký hàng ngày hiển thị các bữa đã lưu kèm vector icons sắc nét; Báo cáo tuần tổng hợp biểu đồ 7 ngày đối chiếu ngưỡng TDEE; Hồ sơ cá nhân gắn nhãn đỏ Bệnh lý nền Gout cùng các nút tự quản lý bảo mật tài khoản; và Trợ lý AI NutriBot lên thực đơn 3 bữa ngày mai 2,185 kcal an toàn tuyệt đối cho bệnh Gout.">
+        <header class="slide-header">
+          <div>
+            <h2 class="slide-title">Unity 6 Mobile Client (2/2): Theo Dõi &amp; NutriBot</h2>
+            <p class="slide-subtitle">Nhật ký Bữa ăn • Báo cáo Tuần vs TDEE • Hồ sơ Sức khỏe &amp; Bảo mật • Tư vấn Thực đơn AI</p>
+          </div>
+          <span class="slide-badge">Mobile Experience</span>
+        </header>
+
+        <div class="slide-body">
+          <div class="phone-grid-4">
+            <div class="phone-card" data-zoom-caption="Nhật Ký Bữa Ăn (Daily Nutritions — Bún Bò Huế 540 kcal &amp; Cơm Tấm Sườn 650 kcal)">
+              <div class="phone-bezel">
+                <img src="assets/mobile_diary.jpg" alt="Nhật ký Dinh dưỡng Mobile">
+              </div>
+              <div class="phone-label">
+                <div class="phone-label-title">Nhật Ký Hàng Ngày</div>
+                <div class="phone-label-desc">Lọc Sáng/Trưa/Tối • Vector Food Icons</div>
+              </div>
+            </div>
+
+            <div class="phone-card" data-zoom-caption="Báo Cáo Dinh Dưỡng Tuần (TB 567 vs TDEE 2,204 kcal)">
+              <div class="phone-bezel">
+                <img src="assets/mobile_insights.jpg" alt="Báo cáo Tuần Mobile">
+              </div>
+              <div class="phone-label">
+                <div class="phone-label-title">Thống Kê Tuần (Insights)</div>
+                <div class="phone-label-desc">Biểu đồ 7 ngày đối chiếu vạch TDEE</div>
+              </div>
+            </div>
+
+            <div class="phone-card" data-zoom-caption="Hồ Sơ Cá Nhân (BMI 17.1, Bệnh lý: Gout, Chuỗi ngày &amp; Bảo mật)">
+              <div class="phone-bezel">
+                <img src="assets/mobile_profile.jpg" alt="Hồ sơ &amp; Bảo mật Mobile">
+              </div>
+              <div class="phone-label">
+                <div class="phone-label-title">Hồ Sơ Lâm Sàng &amp; Streak</div>
+                <div class="phone-label-desc">Thẻ <span class="mono">Gout</span> • Sửa Tên/Email • Đổi Mật Khẩu</div>
+              </div>
+            </div>
+
+            <div class="phone-card" data-zoom-caption="Trợ lý NutriBot tư vấn thực đơn 3 bữa 2,185 kcal an toàn bệnh Gout">
+              <div class="phone-bezel">
+                <img src="assets/mobile_chatbot.jpg" alt="NutriBot trên Mobile">
+              </div>
+              <div class="phone-label">
+                <div class="phone-label-title">NutriBot Hybrid RAG</div>
+                <div class="phone-label-desc">Lên 3 bữa <span class="mono">2,185/2,204 kcal</span> • An toàn Gout</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="slide-footer-brand"><span class="footer-dot"></span><span>Real Production Data synced from api.nutrilen.app</span></div>
+          <div>Slide 11 / 15</div>
+        </footer>
+      </section>
+
+      <!-- SLIDE 12: WEB ADMIN PORTAL -->
+      <section class="slide" data-title="Cổng Quản Trị: ReactJS NutriLens Admin Web Portal" data-note="Cổng quản trị NutriLens Admin Web Portal vận hành thực tế tại nutrilen.app. Bấm trực tiếp từng tab bên trái để xem toàn màn hình sắc nét: Admin Access Gate bảo vệ ROLE_ADMIN, Tổng quan KPI (10 người dùng, 22 lượt quét, độ tin cậy YOLOv8 95.5%), Quản lý Tài khoản, Phiên đang hoạt động &amp; Nhật ký đăng nhập, CSDL mật độ ρ 30 món ăn, Nhật ký bữa ăn, Tab Lời khuyên dinh dưỡng và Trợ lý AI trả lời trực tiếp.">
+        <header class="slide-header">
+          <div>
+            <h2 class="slide-title">Cổng Quản Trị: NutriLens Admin Web Portal</h2>
+            <p class="slide-subtitle">Ảnh chụp toàn màn hình trực tiếp từ <span class="mono">https://nutrilen.app</span> — Chọn từng mục bên trái để xem chi tiết</p>
+          </div>
+          <span class="slide-badge">10 Màn hình Quản trị</span>
+        </header>
+
+        <div class="slide-body">
+          <div class="portal-showcase">
+            <div class="portal-rail" role="tablist" aria-label="Các màn hình NutriLens Web Portal">
+              <button type="button" class="portal-tab-btn is-active" data-portal-src="assets/web_gate.png" data-portal-caption="Admin Access Gate — Bảo vệ Quyền Quản trị viên (ROLE_ADMIN)">1. Admin Access Gate</button>
+              <button type="button" class="portal-tab-btn" data-portal-src="assets/web_overview_kpis.jpg" data-portal-caption="Tổng Quan &amp; KPIs Hệ Thống (10 người dùng, 22 lượt quét, YOLOv8 95.5%, 30 món)">2. Tổng Quan &amp; KPIs</button>
+              <button type="button" class="portal-tab-btn" data-portal-src="assets/web_overview_charts.png" data-portal-caption="Biểu đồ Xu hướng Hoạt động, Top Món ăn &amp; Tỷ lệ Macro">3. Biểu Đồ Phân Tích</button>
+              <button type="button" class="portal-tab-btn" data-portal-src="assets/web_users.jpg" data-portal-caption="Quản lý Tài khoản Người dùng, Trạng thái, Mục tiêu &amp; Vai trò">4. Danh Sách Tài Khoản</button>
+              <button type="button" class="portal-tab-btn" data-portal-src="assets/web_active_sessions.png" data-portal-caption="Giám sát Phiên Đang Hoạt Động theo IP &amp; Thu hồi Phiên Từ xa">5. Phiên Đang Hoạt Động</button>
+              <button type="button" class="portal-tab-btn" data-portal-src="assets/web_audit_logs.jpg" data-portal-caption="Nhật ký Đăng nhập &amp; Kiểm toán Sự kiện (41 bản ghi chi tiết)">6. Nhật Ký Đăng Nhập</button>
+              <button type="button" class="portal-tab-btn" data-portal-src="assets/web_food_db.jpg" data-portal-caption="CSDL Dinh Dưỡng Thực Phẩm: Mật độ ρ (g/cm³), Calo/100g &amp; Macro">7. CSDL Món Ăn (ρ)</button>
+              <button type="button" class="portal-tab-btn" data-portal-src="assets/web_meal_logs.png" data-portal-caption="Hậu kiểm Lịch sử Quét Bữa Ăn &amp; Chỉnh Khẩu Phần">8. Nhật Ký Bữa Ăn</button>
+              <button type="button" class="portal-tab-btn" data-portal-src="assets/web_tips.jpg" data-portal-caption="Quản Lý Lời Khuyên Dinh Dưỡng Hiển Thị Trên Ứng Dụng">9. Quản Lý Lời Khuyên</button>
+              <button type="button" class="portal-tab-btn" data-portal-src="assets/web_chatbot.jpg" data-portal-caption="NutriLens AI Assistant — Tư vấn Bữa Tối An Toàn Gout Trên Web">10. Chuyên Gia AI (Web)</button>
+            </div>
+
+            <div id="portalStageFrame" class="portal-stage-frame" data-zoom-caption="Admin Access Gate — Bảo vệ Quyền Quản trị viên (ROLE_ADMIN)">
+              <div class="portal-stage-img-wrap">
+                <img id="portalStageImg" src="assets/web_gate.png" alt="Admin Access Gate NutriLens">
+              </div>
+              <div class="visual-caption">
+                <span id="portalStageCaption">Admin Access Gate — Bảo vệ Quyền Quản trị viên (ROLE_ADMIN)</span>
+                <span class="zoom-hint">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                  Phóng to
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="slide-footer-brand"><span class="footer-dot"></span><span>ReactJS Web Portal (nutrilen.app) • Click mục bên trái để chuyển tab hoặc click ảnh để phóng to</span></div>
+          <div>Slide 12 / 15</div>
+        </footer>
+      </section>
+
+      <!-- SLIDE 13: OBSERVABILITY & EVENT STREAMING -->
+      <section class="slide" data-title="Khả Năng Quan Sát Hệ Thống (Observability &amp; Kafka CQRS)" data-note="Trong vận hành sản xuất, toàn bộ sức khỏe 6 thành phần hạ tầng (Gateway, Auth, Nutrition, Meal, FastAPI AI và cụm MySQL/Redis) đều hiển thị trực tiếp trên bảng Microservices Health với trạng thái UP. Bốn topic Kafka KRaft điều phối bất đồng bộ CQRS không cần ZooKeeper, trong khi Zipkin 3 qua Brave tracing đo đạc từng mili-giây độ trễ đi qua các dịch vụ.">
+        <header class="slide-header">
+          <div>
+            <h2 class="slide-title">Khả Năng Quan Sát, Tracing &amp; Event Streaming</h2>
+            <p class="slide-subtitle">Giám sát Sức khỏe Cụm Dịch vụ • Apache Kafka 3.8 KRaft (4 Topics) • Zipkin 3 End-to-End Trace</p>
+          </div>
+          <div class="pill-row">
+            <a class="action-link" href="../diagrams/sequence-microservices-interaction.html" target="_blank" rel="noopener">Mở Sequence Microservices</a>
+          </div>
+        </header>
+
+        <div class="slide-body">
+          <div class="split-45-55">
+            <div class="stack-sm" style="justify-content:center;">
+              <div class="card">
+                <h3 class="card-title">Apache Kafka 3.8 KRaft — 4 Topics CQRS</h3>
+                <ul class="clean-list">
+                  <li><span class="mono">meal-logged</span> &amp; <span class="mono">meal-updated</span>: Đồng bộ Read Model gợi ý Anti-Repeat trên Redis sau pha <span class="mono">AFTER_COMMIT</span>.</li>
+                  <li><span class="mono">meal-deleted</span> &amp; <span class="mono">food-catalog-changed</span>: Vô hiệu hóa Cache tức thì khi chỉnh CSDL thực phẩm.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3 class="card-title">Zipkin 3 Distributed Tracing</h3>
+                <ul class="clean-list">
+                  <li>Gắn <span class="mono">TraceId / SpanId</span> thống nhất từ Unity/Web → Gateway → Service → AI Service.</li>
+                  <li>Phát hiện chính xác nút thắt độ trễ (Network, MySQL Query hay LLM Inference).</li>
+                </ul>
+              </div>
+              <div class="card-teal">
+                <div class="card-title" style="font-size:14.5px;">Kafbat Kafka UI (:8090) &amp; Zipkin (:9411)</div>
+                <p class="card-text">Quan sát trực tiếp Consumer Lag và Latency Waterfall phục vụ bảo trì &amp; trình diễn kỹ thuật.</p>
+              </div>
+            </div>
+
+            <div class="visual-frame" data-zoom-src="assets/web_microservices.png" data-zoom-caption="Trạng thái 6 Microservices &amp; Hạ tầng Backend đều ở trạng thái UP trên nutrilen.app">
+              <img src="assets/web_microservices.png" alt="Trạng thái Microservices trên Web Portal">
+              <div class="visual-caption">
+                <span>Live Telemetry: 6 Thành phần Cụm Microservices đang UP</span>
+                <span class="zoom-hint">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                  Phóng to
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="slide-footer-brand"><span class="footer-dot"></span><span>Zipkin 3 Brave Tracing • Apache Kafka 3.8 KRaft</span></div>
+          <div>Slide 13 / 15</div>
+        </footer>
+      </section>
+
+      <!-- SLIDE 14: LIVE DEMO FLOW -->
+      <section class="slide" data-title="Kịch Bản Demo Trực Tiếp (Live Demo Flow)" data-note="Bây giờ chúng ta bước vào phần Demo Trực tiếp khép kín 4 cảnh từ ứng dụng di động Unity 6 đến Web Admin Portal trong khoảng 5 đến 7 phút: Cảnh 1 xem hồ sơ bệnh Gout &amp; bấm cộng nước Atomic Upsert; Cảnh 2 quét Bún Bò Huế 1:1 kích hoạt cảnh báo Gout &amp; lưu nhật ký Kafka; Cảnh 3 hỏi NutriBot thực đơn 3 bữa và thử nghiệm Prompt Injection; Cảnh 4 kiểm tra nhật ký vừa quét và thu hồi phiên trên nutrilen.app.">
+        <header class="slide-header">
+          <div>
+            <h2 class="slide-title">Kịch Bản Demo Trực Tiếp End-to-End (4 Cảnh)</h2>
+            <p class="slide-subtitle">Luồng trình diễn khép kín từ Unity 6 Mobile Client đến NutriLens Admin Web Portal (~6 phút)</p>
+          </div>
+          <a class="action-link" href="https://nutrilen.app" target="_blank" rel="noopener">Mở Live Web Portal (nutrilen.app)</a>
+        </header>
+
+        <div class="slide-body stack-md">
+          <div class="step-flow-4">
+            <article class="card stack-sm">
+              <div style="display:flex; align-items:center; justify-content:space-between;">
+                <span class="step-badge">C1</span>
+                <span class="pill">~1.5 phút</span>
+              </div>
+              <h3 class="card-title">Hồ Sơ &amp; Nước Uống</h3>
+              <p class="card-text">Kiểm tra thẻ bệnh <strong>Gout</strong>, mục tiêu <span class="mono">2,204 kcal</span>, chuỗi <em>Activity Streak</em> và bấm <span class="mono">+250ml</span> thực thi <strong>Atomic Upsert</strong>.</p>
+            </article>
+
+            <article class="card stack-sm">
+              <div style="display:flex; align-items:center; justify-content:space-between;">
+                <span class="step-badge">C2</span>
+                <span class="pill">~2 phút</span>
+              </div>
+              <h3 class="card-title">Quét Món &amp; Cảnh Báo</h3>
+              <p class="card-text">Quét <strong>Bún Bò Huế</strong> (<span class="mono">409 cm³ • 540 kcal</span>), chỉ ra <strong>Cảnh báo Gout</strong>, kéo thanh khẩu phần &amp; Lưu qua <strong>Kafka</strong>.</p>
+            </article>
+
+            <article class="card stack-sm">
+              <div style="display:flex; align-items:center; justify-content:space-between;">
+                <span class="step-badge">C3</span>
+                <span class="pill">~1.5 phút</span>
+              </div>
+              <h3 class="card-title">NutriBot &amp; Guardrails</h3>
+              <p class="card-text">Hỏi thực đơn 3 bữa an toàn Gout (<span class="mono">2,185 kcal</span>) và thử 1 câu <em>Prompt Injection</em> để kiểm chứng <strong>4-Layer Guardrails</strong>.</p>
+            </article>
+
+            <article class="card stack-sm">
+              <div style="display:flex; align-items:center; justify-content:space-between;">
+                <span class="step-badge">C4</span>
+                <span class="pill">~1.5 phút</span>
+              </div>
+              <h3 class="card-title">Web Admin &amp; Audit</h3>
+              <p class="card-text">Đăng nhập <span class="mono">nutrilen.app</span>, xem món vừa quét tại <strong>Nhật ký bữa ăn</strong>, soi IP/Thiết bị &amp; thử <strong>Thu hồi phiên</strong>.</p>
+            </article>
+          </div>
+
+          <div class="card-amber" style="display:flex; align-items:center; justify-content:space-between; gap:18px;">
+            <div>
+              <div class="card-title" style="color:#92400e;">Phương Án Dự Phòng Tức Thời (Zero-Failure Fallback)</div>
+              <p class="card-text" style="color:#78350f;">Toàn bộ ảnh chụp thực tế tại Slide 10–13 là ảnh live từ hệ thống; nếu mạng hội trường gián đoạn hoặc LLM quá tải, NutriBot tự kích hoạt Offline Clinical Synthesizer.</p>
+            </div>
+            <span class="pill pill-amber mono">READY FOR LIVE</span>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="slide-footer-brand"><span class="footer-dot"></span><span>Kịch bản chi tiết đồng bộ tại DEMO_SCRIPT.md (Nhấn phím S)</span></div>
+          <div>Slide 14 / 15</div>
+        </footer>
+      </section>
+
+      <!-- SLIDE 15: SUMMARY & Q&A -->
+      <section class="slide" data-title="Tổng Kết, Giá Trị Ứng Dụng &amp; Hỏi Đáp (Q&amp;A)" data-note="Tổng kết lại, NutriLens giải quyết trọn vẹn bài toán theo dõi dinh dưỡng chính xác và an toàn lâm sàng nhờ sự kết hợp giữa YOLOv8-seg tích phân thể tích, kiến trúc Microservices Java 21 Kafka CQRS, Hybrid RAG 4 lớp Guardrails và bảo mật Zero-Trust. Xin chân thành cảm ơn sự lắng nghe của Hội đồng và sẵn sàng giải đáp các câu hỏi phản biện.">
+        <header class="slide-header">
+          <div>
+            <h2 class="slide-title">Tổng Kết Giá Trị &amp; Trao Đổi Chuyên Môn (Q&amp;A)</h2>
+            <p class="slide-subtitle">Điểm nhấn công nghệ, tính sẵn sàng vận hành và định hướng đóng góp cho sức khỏe cộng đồng</p>
+          </div>
+          <span class="slide-badge">Conclusion</span>
+        </header>
+
+        <div class="slide-body stack-md">
+          <div class="grid-3">
+            <div class="card stack-sm">
+              <div class="stat-number">14 + 16 Món</div>
+              <div class="stat-label">14 Món Việt + 16 Eat Clean</div>
+              <p class="card-text">Phân đoạn từng thực thể món ăn qua YOLOv8-seg kết hợp mật độ riêng ρ để ước lượng khối lượng và calo sát thực tế.</p>
+            </div>
+            <div class="card stack-sm">
+              <div class="stat-number">6 Dịch vụ UP</div>
+              <div class="stat-label">Java 21 VT • Kafka KRaft • Zipkin 3</div>
+              <p class="card-text">Mở rộng độc lập theo từng miền nghiệp vụ, cách ly sự cố và tối ưu phản hồi dưới 1ms với Redis L1.</p>
+            </div>
+            <div class="card stack-sm">
+              <div class="stat-number">Zero-Trust</div>
+              <div class="stat-label">RFC 9700 Rotation • 4-Layer Guardrails</div>
+              <p class="card-text">Bảo vệ dữ liệu sức khỏe nhạy cảm ở cả tầng xác thực phiên, phân quyền RBAC/Anti-IDOR lẫn an toàn AI.</p>
+            </div>
+          </div>
+
+          <div class="card-teal" style="display:flex; align-items:center; justify-content:space-between; padding:22px 26px;">
+            <div style="display:flex; align-items:center; gap:18px;">
+              <img src="assets/app-icon-512.png" alt="Logo NutriLens" style="width:64px; height:64px; border-radius:16px; border:1px solid var(--border-teal);">
+              <div>
+                <div class="card-title" style="font-size:20px; margin-bottom:4px;">Trân Trọng Cảm Ơn &amp; Kính Mời Hội Đồng Đặt Câu Hỏi (Q&amp;A)</div>
+                <p class="card-text">Hệ thống trực tuyến: <span class="mono">https://nutrilen.app</span> • API Gateway: <span class="mono">https://api.nutrilen.app</span></p>
+              </div>
+            </div>
+            <span class="pill pill-teal mono" style="font-size:13px; padding:8px 16px;">Q&amp;A SESSION</span>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="slide-footer-brand"><span class="footer-dot"></span><span>NutriLens (AR-NutriLens) • 2026</span></div>
+          <div>Slide 15 / 15</div>
+        </footer>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Floating Navigation Controls -->
+  <nav class="deck-controls" aria-label="Điều khiển trình chiếu">
+    <button id="btnPrev" type="button" class="ctrl-btn" title="Slide trước (Mũi tên Trái)">
+      <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      Trước
+    </button>
+    <span id="slideCounter" class="slide-counter">01 / 15</span>
+    <button id="btnNext" type="button" class="ctrl-btn" title="Slide sau (Mũi tên Phải / Space)">
+      Sau
+      <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+    <span class="ctrl-divider"></span>
+    <button id="btnGrid" type="button" class="ctrl-btn" title="Xem toàn bộ slide (Phím G)">
+      <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Tổng quan
+    </button>
+    <button id="btnNotes" type="button" class="ctrl-btn" aria-pressed="false" title="Bật/tắt lời thoại thuyết trình (Phím S)">
+      <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      Lời thoại (S)
+    </button>
+    <button id="btnFullscreen" type="button" class="ctrl-btn" title="Toàn màn hình (Phím F)">
+      <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+    </button>
+  </nav>
+
+  <!-- Speaker Notes Drawer -->
+  <aside id="notesDrawer" class="notes-drawer" aria-label="Lời thoại thuyết trình">
+    <div class="notes-header">
+      <div id="notesTitle" class="notes-title">Lời thoại</div>
+      <button id="btnCloseNotes" type="button" class="ctrl-btn" style="padding:4px 8px;">Đóng</button>
+    </div>
+    <div id="notesBody" class="notes-body"></div>
+  </aside>
+
+  <!-- Overview Grid Modal -->
+  <div id="overviewModal" class="overview-modal" role="dialog" aria-modal="true" aria-label="Tổng quan 15 slides">
+    <div class="overview-header">
+      <h2 style="font-size:20px; font-weight:800;">Tổng Quan Bộ Slide NutriLens (15 Slides)</h2>
+      <button id="btnCloseOverview" type="button" class="ctrl-btn" style="background:#1e293b; border:1px solid #475569;">Đóng (Esc)</button>
+    </div>
+    <div id="overviewGrid" class="overview-grid"></div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Phóng to hình ảnh">
+    <button id="btnCloseLightbox" type="button" class="lightbox-close">Đóng (Esc)</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="">
+      <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script src="nutrilens-slides.js"></script>
+</body>
+</html>

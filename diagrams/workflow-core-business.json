@@ -1,0 +1,76 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "AR-NutriLens Core Business Workflow",
+    "subtitle": "From Camera AR Capture to 3D Volumetric Estimation and Nutritional Resolution",
+    "animation": "trace",
+    "visual_preset": "signal-flow",
+    "quality_profile": "showcase",
+    "output": "docs/diagrams/workflow-core-business.html"
+  },
+  "lanes": [
+    { "id": "client", "label": "Mobile AR Client (Unity / ARCore)" },
+    { "id": "ai", "label": "AI Vision Microservice (FastAPI + YOLOv8)" },
+    { "id": "backend", "label": "Nutrition Backend Core (Spring Boot)" },
+    { "id": "storage", "label": "Data Store & Health Advisory" }
+  ],
+  "phases": [
+    { "id": "phase_capture", "label": "1. Spatial Sensing", "fromCol": 0, "toCol": 1 },
+    { "id": "phase_inference", "label": "2. AI & 3D Math", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
+    { "id": "phase_resolution", "label": "3. Resolution & Storage", "fromCol": 4, "toCol": 5, "variant": "security" }
+  ],
+  "groups": [
+    { "id": "grp_capture", "label": "Depth & Surface Mesh", "lane": "client", "fromCol": 0, "toCol": 1 },
+    { "id": "grp_volumetrics", "label": "RANSAC Plane + Raycast", "lane": "client", "fromCol": 3, "toCol": 3, "variant": "emphasis" },
+    { "id": "grp_security", "label": "Strict RBAC & DTO Mapping", "lane": "backend", "fromCol": 4, "toCol": 4, "variant": "security" },
+    { "id": "grp_insights", "label": "Persistence & Output", "lane": "storage", "fromCol": 5, "toCol": 5, "variant": "dashed" }
+  ],
+  "mainPath": ["user", "ar_camera", "yolo_seg", "volume_calc", "security_backend", "client_hud"],
+  "nodes": [
+    { "id": "user", "lane": "client", "col": 0, "type": "external", "label": "User", "sublabel": "scans meal on plate", "width": 136 },
+    { "id": "ar_camera", "lane": "client", "col": 1, "type": "frontend", "label": "AR Foundation", "sublabel": "RGB + Depth Map", "width": 140 },
+    { "id": "yolo_seg", "lane": "ai", "col": 2, "type": "cloud", "label": "YOLOv8-seg", "sublabel": "food polygon masks", "tag": "confidence >= 0.75", "width": 144 },
+    { "id": "volume_calc", "lane": "client", "col": 3, "type": "frontend", "label": "Volumetric Solver", "sublabel": "Riemann 3D integral (cm3)", "tag": "RANSAC plane", "width": 144 },
+    { "id": "security_backend", "lane": "backend", "col": 4, "type": "backend", "label": "Spring Boot Core", "sublabel": "JWT Guard & Macro Engine", "tag": "Strict RBAC + DTO", "width": 144 },
+    { "id": "mysql_db", "lane": "storage", "col": 5, "type": "database", "label": "MySQL 8.0", "sublabel": "meal_logs & items", "width": 140 },
+    { "id": "client_hud", "lane": "client", "col": 5, "type": "frontend", "label": "AR 3D HUD", "sublabel": "caloric & nutrient overlays", "tag": "real-time feedback", "width": 144 }
+  ],
+  "edges": [
+    { "id": "e1", "from": "user", "to": "ar_camera", "label": "point camera", "variant": "default" },
+    { "id": "e2", "from": "ar_camera", "to": "yolo_seg", "label": "POST /predict (RGB)", "variant": "emphasis" },
+    { "id": "e3", "from": "yolo_seg", "to": "volume_calc", "label": "polygon masks + class ID", "variant": "emphasis" },
+    { "id": "e4", "from": "volume_calc", "to": "security_backend", "label": "POST /api/v1/meals/log (DTO)", "variant": "security" },
+    { "id": "e5", "from": "security_backend", "to": "mysql_db", "label": "persist meal log", "variant": "default" },
+    { "id": "e6", "from": "security_backend", "to": "client_hud", "label": "201 Created (Macro DTO)", "variant": "emphasis" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "3D Volumetric Integration",
+      "items": [
+        "RANSAC Plane Detection isolates table/plate reference plane",
+        "Pixel-level Raycasting onto LiDAR/ARCore depth buffer",
+        "Riemann Sum computes volume: V = Sum(dx * dy * max(0, z - z_table))"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Enterprise Nutrition Resolution",
+      "items": [
+        "Spring Boot matches detected foodId with USDA/VietFood density database",
+        "Formulas: Mass = Volume * Density; Calories = Mass * (Cal_100g / 100)",
+        "Macro breakdown resolves Carbs, Protein, Fat, Fiber, and Sodium"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Strict Security & Data Integrity",
+      "items": [
+        "Stateless Bearer JWT token validated at Spring Security filter layer",
+        "Strict IDOR checks guarantee users only modify their own meal records",
+        "Bean Validation (@Valid, @NotNull) prevents corrupt numerical inputs"
+      ]
+    }
+  ]
+}

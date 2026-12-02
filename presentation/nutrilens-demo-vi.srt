@@ -1,0 +1,95 @@
+1
+00:00:00,300 --> 00:00:04,966
+Xin chào bạn đến với NutriLens — ứng dụng theo dõi dinh dưỡng thông minh mỗi ngày.
+
+2
+00:00:04,966 --> 00:00:09,690
+Chỉ với vài thao tác trên điện thoại, bạn dễ dàng đăng nhập hoặc tạo tài khoản mới.
+
+3
+00:00:09,690 --> 00:00:13,332
+Bắt đầu hành trình ăn uống khoa học và bảo vệ sức khỏe chủ động.
+
+4
+00:00:14,167 --> 00:00:20,286
+Bộ câu hỏi 4 bước khai báo giới tính, độ tuổi, chiều cao, cân nặng và mục tiêu.
+
+5
+00:00:20,286 --> 00:00:25,709
+Ứng dụng tự động tính chỉ số BMI và mức năng lượng tiêu hao hằng ngày.
+
+6
+00:00:25,709 --> 00:00:31,519
+Gợi ý sẵn lượng Đạm, Tinh bột và Chất béo phù hợp riêng cho từng thể trạng.
+
+7
+00:00:32,367 --> 00:00:37,495
+Đồng hồ năng lượng cho biết lượng calo đã nạp và số calo còn lại trong ngày.
+
+8
+00:00:37,495 --> 00:00:42,893
+Theo dõi chi tiết Tinh bột, Chất béo, Chất đạm và thanh lượng nước uống hôm nay.
+
+9
+00:00:42,893 --> 00:00:47,751
+Tóm tắt nhanh ba bữa Sáng, Trưa, Tối cùng mẹo chăm sóc sức khỏe hữu ích.
+
+10
+00:00:48,600 --> 00:00:54,460
+Tính năng nổi bật nhất: Quét nhận diện món ăn trực tiếp qua Camera 1:1.
+
+11
+00:00:54,460 --> 00:01:00,567
+Đưa camera vào tô Bún Bò Huế: nhận diện 90%, ước lượng 450 gam • 540 kcal.
+
+12
+00:01:00,567 --> 00:01:07,087
+Quy đổi trực quan sang 54 phút chạy bộ hoặc 108 phút đi bộ tiêu hao năng lượng.
+
+13
+00:01:07,087 --> 00:01:14,928
+Tự động cảnh báo Bệnh Gout (thịt đỏ/nước hầm xương giàu Purin) & chỉnh khẩu phần trước khi lưu.
+
+14
+00:01:15,767 --> 00:01:21,430
+Các bữa ăn đã lưu được sắp xếp khoa học theo ngày và khung giờ Sáng, Trưa, Tối.
+
+15
+00:01:21,430 --> 00:01:27,166
+Mục Báo cáo tuần trực quan hóa lượng calo 7 ngày đối chiếu ngưỡng mục tiêu TDEE.
+
+16
+00:01:27,166 --> 00:01:32,615
+Hệ thống tự động đưa ra nhận xét xu hướng giúp bạn duy trì vóc dáng an toàn.
+
+17
+00:01:33,467 --> 00:01:40,859
+Nút Trợ lý AI luôn sẵn sàng ở góc màn hình để tư vấn thực đơn theo ngữ cảnh thực tế.
+
+18
+00:01:40,859 --> 00:01:47,283
+Lên thực đơn 3 bữa 2,185 kcal bám sát mục tiêu 2,204 kcal của người dùng.
+
+19
+00:01:47,283 --> 00:01:54,059
+Ưu tiên món an toàn cho người bệnh Gout (như Ức Gà Nướng/Luộc ít nhân purin).
+
+20
+00:01:54,900 --> 00:02:00,904
+Tab Hồ sơ trên điện thoại lưu chỉ số thể trạng, thẻ bệnh lý Gout, thành tích và đổi mật khẩu.
+
+21
+00:02:00,904 --> 00:02:06,843
+Cổng Web Quản trị tại nutrilen.app giúp chuyên gia theo dõi thống kê người dùng & lượt quét.
+
+22
+00:02:06,843 --> 00:02:12,588
+Quản trị viên dễ dàng chỉnh sửa danh mục món ăn, mật độ dinh dưỡng và hậu kiểm khẩu phần.
+
+23
+00:02:13,433 --> 00:02:18,021
+NutriLens — ăn ngon, kiểm soát đúng và bảo vệ sức khỏe chủ động mỗi ngày.
+
+24
+00:02:18,021 --> 00:02:21,665
+Cảm ơn bạn đã theo dõi phần giới thiệu chức năng ứng dụng!

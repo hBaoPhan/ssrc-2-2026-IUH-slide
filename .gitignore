@@ -1,0 +1,12 @@
+# Keep large local demo video out of Git (GitHub Pages keeps slides & diagrams lightweight)
+*.mp4
+
+# OS & Editor clutter
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.log
+*.tmp
+*.bak
