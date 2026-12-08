@@ -1097,12 +1097,12 @@ body {
 .lightbox-modal {
   position: fixed;
   inset: 0;
-  background-color: rgba(2, 6, 23, 0.9);
+  background-color: rgba(2, 6, 23, 0.92);
   z-index: 100;
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 28px;
+  padding: 10px 14px;
 }
 
 .lightbox-modal.is-open {
@@ -1111,34 +1111,38 @@ body {
 
 .lightbox-content {
   position: relative;
-  max-width: 92vw;
-  max-height: 90vh;
+  max-width: 97vw;
+  max-height: 97vh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
 .lightbox-content img {
-  max-width: 90vw;
-  max-height: 80vh;
+  display: block;
+  max-width: 96vw;
+  max-height: calc(100vh - 62px);
   object-fit: contain;
-  border-radius: 12px;
+  border-radius: 10px;
   background-color: #ffffff;
   border: 1px solid #334155;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
 }
 
 .lightbox-caption {
   color: #e2e8f0;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
+  line-height: 1.3;
   text-align: center;
 }
 
 .lightbox-close {
   position: fixed;
-  top: 18px;
-  right: 22px;
+  top: 12px;
+  right: 16px;
+  z-index: 110;
   background-color: #1e293b;
   color: #ffffff;
   border: 1px solid #475569;

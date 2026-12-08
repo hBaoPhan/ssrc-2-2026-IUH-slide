@@ -144,17 +144,36 @@
     }
   }
 
+  function fitLightboxImage() {
+    if (!lightboxModal.classList.contains("is-open")) return;
+    const natW = lightboxImg.naturalWidth;
+    const natH = lightboxImg.naturalHeight;
+    if (!natW || !natH) return;
+    const maxW = Math.max(320, window.innerWidth * 0.96);
+    const maxH = Math.max(240, window.innerHeight - 62);
+    const ratio = Math.min(maxW / natW, maxH / natH);
+    lightboxImg.style.width = `${Math.round(natW * ratio)}px`;
+    lightboxImg.style.height = `${Math.round(natH * ratio)}px`;
+  }
+
   function openLightbox(src, caption) {
     if (!src) return;
+    lightboxImg.style.width = "";
+    lightboxImg.style.height = "";
     lightboxImg.src = src;
     lightboxImg.alt = caption || "Xem ảnh phóng to";
     lightboxCaption.textContent = caption || "";
     lightboxModal.classList.add("is-open");
+    if (lightboxImg.complete && lightboxImg.naturalWidth > 0) {
+      fitLightboxImage();
+    }
   }
 
   function closeLightbox() {
     lightboxModal.classList.remove("is-open");
     lightboxImg.src = "";
+    lightboxImg.style.width = "";
+    lightboxImg.style.height = "";
   }
 
   function toggleFullscreen() {
@@ -280,7 +299,12 @@
     }
   });
 
-  window.addEventListener("resize", scaleCanvas);
+  lightboxImg.addEventListener("load", fitLightboxImage);
+
+  window.addEventListener("resize", () => {
+    scaleCanvas();
+    fitLightboxImage();
+  });
   window.addEventListener("hashchange", () => {
     goToSlide(parseInitialHash(), false);
   });
