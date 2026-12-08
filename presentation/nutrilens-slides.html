@@ -98,8 +98,7 @@
         </div>
 
         <footer class="slide-footer">
-          <div class="slide-footer-brand"><span class="footer-dot"></span><span>NutriLens / AR-NutriLens • Tài liệu
-              Thuyết trình Hiện hành</span></div>
+          <div class="slide-footer-brand"><span class="footer-dot"></span><span>NutriLens Ecosystem</span></div>
           <div>Phím <span class="mono">S</span> mở Lời thoại • <span class="mono">G</span> xem Toàn bộ • Click ảnh để
             Phóng to</div>
         </footer>
@@ -334,7 +333,7 @@
 
         <footer class="slide-footer">
           <div class="slide-footer-brand"><span class="footer-dot"></span><span>FastAPI AI Service (:8000) •
-              yolov8_vietfood_seg.pt (30 Classes)</span></div>
+              YOLOv8</span></div>
           <div>Slide 04 / 13</div>
         </footer>
       </section>
@@ -451,7 +450,7 @@
               <div class="card">
                 <h3 class="card-title">Lõi Xử Lý Song Song &amp; Giao Tiếp</h3>
                 <ul class="clean-list">
-                  <li><strong>Java 21 Virtual Threads (JEP 444):</strong> Không chặn luồng OS khi chờ I/O từ FastAPI AI
+                  <li><strong>Java 21 Virtual Threads:</strong> Không chặn luồng OS khi chờ I/O từ FastAPI AI
                     (<span class="mono">:8000</span>) hay MySQL.</li>
                   <li><strong>LoadBalanced Spring RestClient + Resilience4j:</strong> Giao tiếp đồng bộ giữa các
                     microservice thông qua RestClient nội bộ, tích hợp Circuit Breaker chống lỗi dây chuyền.</li>
@@ -489,11 +488,11 @@
 
       <!-- SLIDE 07: PILLAR 03B — DISTRIBUTED DATA & TWO-TIER STORAGE -->
       <section class="slide" data-title="Trụ Cột 03: Dữ Liệu Phân Tán &amp; Lưu Trữ Đa Tầng"
-        data-note="Trong Trụ cột 03, mỗi microservice sở hữu schema MySQL 8.0 độc lập hoàn toàn qua Flyway V1 đến V5. Ở nghiệp vụ bữa ăn, hệ thống lưu Immutable Snapshot để tránh lịch sử người dùng bị biến dạng nếu admin chỉnh sửa thông số món ăn về sau, kết hợp Atomic Upsert cho bảng nước uống. Đối với Chatbot NutriBot, dữ liệu hội thoại lưu 2 tầng: Redis L1 TTL 24 giờ đạt tốc độ dưới 1 mili-giây và MySQL L2 để lưu trữ dài hạn.">
+        data-note="Trong Trụ cột 03, mỗi microservice sở hữu schema MySQL 8.0 độc lập hoàn toàn qua Flyway. Ở nghiệp vụ bữa ăn, hệ thống lưu Immutable Snapshot để tránh lịch sử người dùng bị biến dạng nếu admin chỉnh sửa thông số món ăn về sau, kết hợp Atomic Upsert cho bảng nước uống. Đối với Chatbot NutriBot, dữ liệu hội thoại lưu 2 tầng: Redis L1 TTL 24 giờ đạt tốc độ dưới 1 mili-giây và MySQL L2 để lưu trữ dài hạn.">
         <header class="slide-header">
           <div>
             <h2 class="slide-title">Tổ Chức Dữ Liệu Phân Tán &amp; Lưu Trữ Đa Tầng</h2>
-            <p class="slide-subtitle">Database-per-Service (Flyway V1–V5) • Immutable Snapshot • Two-Tier Chat
+            <p class="slide-subtitle">Database-per-Service • Immutable Snapshot • Two-Tier Chat
               Persistence</p>
           </div>
           <span class="slide-badge">Trụ cột 03 • Data Engineering</span>
@@ -534,7 +533,7 @@
 
               <div class="stack-sm">
                 <div class="card-subtle">
-                  <div class="card-title" style="font-size:14px;">Flyway Schema-as-Code (V1–V5)</div>
+                  <div class="card-title" style="font-size:14px;">Flyway Schema-as-Code</div>
                   <p class="card-text">Đồng bộ cấu trúc bảng &amp; seed data tự động khi khởi động backend, loại bỏ sai
                     lệch môi trường thủ công.</p>
                 </div>
@@ -650,8 +649,8 @@
         </div>
 
         <footer class="slide-footer">
-          <div class="slide-footer-brand"><span class="footer-dot"></span><span>Stateless JWT • SHA-256 Token Rotation •
-              login_audit_logs</span></div>
+          <div class="slide-footer-brand"><span class="footer-dot"></span><span>Stateless JWT • SHA-256 Token
+              Rotation</span></div>
           <div>Slide 08 / 13</div>
         </footer>
       </section>
@@ -783,8 +782,7 @@
         </div>
 
         <footer class="slide-footer">
-          <div class="slide-footer-brand"><span class="footer-dot"></span><span>Unity 6 Android Client • Click từng màn
-              hình để phóng to</span></div>
+          <div class="slide-footer-brand"><span class="footer-dot"></span><span>Unity 6 Android Client</span></div>
           <div>Slide 10 / 13</div>
         </footer>
       </section>
@@ -849,8 +847,7 @@
         </div>
 
         <footer class="slide-footer">
-          <div class="slide-footer-brand"><span class="footer-dot"></span><span>Real Production Data synced from
-              api.nutrilen.app</span></div>
+          <div class="slide-footer-brand"><span class="footer-dot"></span><span>Real Production Data</span></div>
           <div>Slide 11 / 13</div>
         </footer>
       </section>
@@ -902,12 +899,12 @@
             </div>
 
             <div id="portalStageFrame" class="portal-stage-frame"
-              data-zoom-caption="Admin Access Gate — Bảo vệ Quyền Quản trị viên (ROLE_ADMIN)">
+              data-zoom-caption="Admin Access Gate — Bảo vệ Quyền Quản trị viên">
               <div class="portal-stage-img-wrap">
                 <img id="portalStageImg" src="assets/web_gate.png" alt="Admin Access Gate NutriLens">
               </div>
               <div class="visual-caption">
-                <span id="portalStageCaption">Admin Access Gate — Bảo vệ Quyền Quản trị viên (ROLE_ADMIN)</span>
+                <span id="portalStageCaption">Admin Access Gate — Bảo vệ Quyền Quản trị viên</span>
                 <span class="zoom-hint">
                   <svg class="icon icon-sm" viewBox="0 0 24 24">
                     <circle cx="11" cy="11" r="8" />
@@ -923,8 +920,8 @@
         </div>
 
         <footer class="slide-footer">
-          <div class="slide-footer-brand"><span class="footer-dot"></span><span>ReactJS Web Portal (nutrilen.app) •
-              Click mục bên trái để chuyển tab hoặc click ảnh để phóng to</span></div>
+          <div class="slide-footer-brand"><span class="footer-dot"></span><span>ReactJS Web Portal</span>
+          </div>
           <div>Slide 12 / 13</div>
         </footer>
       </section>
@@ -980,7 +977,7 @@
         </div>
 
         <footer class="slide-footer">
-          <div class="slide-footer-brand"><span class="footer-dot"></span><span>NutriLens (AR-NutriLens) • 2026</span>
+          <div class="slide-footer-brand"><span class="footer-dot"></span><span>NutriLens • 2026</span>
           </div>
           <div>Slide 13 / 13</div>
         </footer>
