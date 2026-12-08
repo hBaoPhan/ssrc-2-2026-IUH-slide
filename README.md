@@ -13,8 +13,8 @@ Kho lưu trữ tĩnh phục vụ trình chiếu bộ slide thuyết trình tươ
 | Phím / Thao tác | Chức năng |
 | --- | --- |
 | `←` / `→` hoặc `Space` / `PageUp` / `PageDown` | Chuyển slide trước / sau |
-| `Home` / `End` | Nhảy nhanh về Slide 01 hoặc Slide 15 |
-| `G` | Mở lưới **Tổng quan 15 Slides** |
+| `Home` / `End` | Nhảy nhanh về Slide 01 hoặc Slide 13 |
+| `G` | Mở lưới **Tổng quan 13 Slides** |
 | `S` | Bật / tắt **Lời thoại thuyết trình** từng slide |
 | `F` | Bật / tắt chế độ **Toàn màn hình** |
 | Click vào ảnh / sơ đồ | Phóng to toàn màn hình (Lightbox) |
@@ -34,10 +34,10 @@ Hỗ trợ liên kết trực tiếp từng slide qua hash, ví dụ: `#slide=6`
 ├── pages.css                # Stylesheet tách riêng cho trang điều hướng gốc
 ├── 404.html                 # Trang báo lỗi 404 tùy biến tương thích subpath GitHub Pages
 ├── DEMO_SCRIPT.md           # Kịch bản thuyết trình & demo trực tiếp 4 cảnh
-├── diagrams/                # Sơ đồ kiến trúc tương tác xuất từ Archify (liên kết trực tiếp từ Slide 06 & 13)
+├── diagrams/                # Sơ đồ kiến trúc tương tác xuất từ Archify (liên kết trực tiếp từ Slide 06)
 │   ├── workflow-core-business.html
 │   └── sequence-microservices-interaction.html
-└── presentation/            # Bộ slide chính (15 slides), CSS/JS & hình ảnh minh họa
+└── presentation/            # Bộ slide chính (13 slides), CSS/JS & hình ảnh minh họa
     ├── nutrilens-slides.html
     ├── nutrilens-slides.css
     ├── nutrilens-slides.js
