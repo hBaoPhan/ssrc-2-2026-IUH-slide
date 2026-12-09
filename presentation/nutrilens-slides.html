@@ -146,8 +146,8 @@
               </div>
               <div>
                 <h3 class="card-title">2. Sai Số Khẩu Phần Món Việt</h3>
-                <p class="card-text">Các món phức hợp (Bún Bò Huế, Cơm Tấm, Phở) hoặc đĩa nhiều thực thể (2 quả trứng +
-                  rau củ) không thể áp một con số calo cứng từ ảnh 2D phẳng.</p>
+                <p class="card-text">Chưa có nhiều ứng dụng tích hợp phân tích dinh dưỡng cho món ăn Việt, việc tính
+                  toán dinh dưỡng có thể bị sai lệch.</p>
               </div>
               <div class="pill-row">
                 <span class="pill pill-teal">Cần thể tích &amp; mật độ ρ</span>
@@ -203,9 +203,9 @@
             <div class="card stack-sm">
               <span class="step-badge">02</span>
               <h3 class="card-title">Thể Tích &amp; Lâm Sàng</h3>
-              <p class="card-text">Tích phân Riemann ước lượng <span class="mono">V (cm³)</span>, nhân mật độ riêng
-                <span class="mono">ρ</span> ra khối lượng, kết hợp Mifflin-St Jeor, WHO <span class="mono">g/kg</span>
-                &amp; lọc bệnh lý.
+              <p class="card-text">Quy đổi thể tích khẩu phần chuẩn <span class="mono">V (cm³)</span> theo từng thực thể,
+                nhân mật độ riêng <span class="mono">ρ</span> ra khối lượng, kết hợp Mifflin-St Jeor, WHO <span
+                  class="mono">g/kg</span> &amp; lọc bệnh lý.
               </p>
             </div>
             <div class="card stack-sm">
@@ -340,12 +340,12 @@
 
       <!-- SLIDE 05: PILLAR 02 — VOLUMETRIC MATH & CLINICAL NUTRITION -->
       <section class="slide" data-title="Trụ Cột 02: Thể Tích, Sinh Lý &amp; An Toàn Lâm Sàng"
-        data-note="Tiếp theo là Trụ cột 02 — Thể tích và Lâm sàng: từ mặt nạ pixel của YOLOv8-seg, hệ thống tính thể tích thực phẩm theo phép xấp xỉ tích phân Riemann, nhân với khối lượng riêng ρ (lưu trong Nutrition DB cho từng món như 0.95 hoặc 1.05 g/cm³) để ra khối lượng gram và năng lượng chính xác. Song song đó, hệ thống tính BMR/TDEE bằng phương trình Mifflin-St Jeor, phân bổ đạm g/kg chuẩn WHO, quy đổi phút vận động METs và kích hoạt cảnh báo bệnh lý nền.">
+        data-note="Tiếp theo là Trụ cột 02 — Thể tích và Lâm sàng: từ các thực thể món ăn được YOLOv8-seg nhận diện, ứng dụng đối chiếu danh mục chuẩn để lấy thể tích khẩu phần cm³, nhân hệ số khẩu phần người dùng điều chỉnh và nhân với khối lượng riêng ρ (lưu trong Nutrition DB cho từng món như 0.95 hoặc 1.05 g/cm³) để ra khối lượng gram và năng lượng chính xác. Song song đó, hệ thống tính BMR/TDEE bằng phương trình Mifflin-St Jeor, phân bổ đạm g/kg chuẩn WHO, quy đổi phút vận động METs và kích hoạt cảnh báo bệnh lý nền.">
         <header class="slide-header">
           <div>
             <h2 class="slide-title">Toán Học Thể Tích, Sinh Lý &amp; An Toàn Lâm Sàng</h2>
-            <p class="slide-subtitle">Từ mặt nạ pixel → thể tích <span class="mono">cm³</span> → khối lượng <span
-                class="mono">gam</span> → cá nhân hóa mục tiêu &amp; rào cản bệnh lý</p>
+            <p class="slide-subtitle">Từ thực thể nhận diện → thể tích khẩu phần <span class="mono">cm³</span> → khối lượng
+              <span class="mono">gam</span> → cá nhân hóa mục tiêu &amp; rào cản bệnh lý</p>
           </div>
           <span class="slide-badge">Trụ cột 02 • Domain Science</span>
         </header>
@@ -358,12 +358,12 @@
                   <path
                     d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
                 </svg>
-                1. Tích Phân Thể Tích Riemann &amp; Mật Độ ρ
+                1. Quy Đổi Thể Tích Khẩu Phần &amp; Mật Độ ρ
               </div>
-              <div class="formula-box">V = Σ (h_slice · Area_mask) &nbsp;→&nbsp; M = V × ρ</div>
-              <p class="card-text">Chuyển đổi vùng mask pixel thành thể tích <span class="mono">cm³</span>, sau đó nhân
-                mật độ riêng <span class="mono">ρ (g/cm³)</span> đặc thù từng món (VD: Bún Bò Huế <span class="mono">409
-                  cm³ → 450 gam</span>).</p>
+              <div class="formula-box">V_eff = Σ (V_chuẩn × portionRatio) &nbsp;→&nbsp; M = V_eff × ρ</div>
+              <p class="card-text">Ánh xạ từng <span class="mono">foodCode</span> từ AI sang thể tích chuẩn <span
+                  class="mono">serving_volume_cm3</span>, nhân hệ số khẩu phần và mật độ riêng <span class="mono">ρ
+                  (g/cm³)</span> (VD: Bún Bò Huế <span class="mono">409 cm³ → 450 gam</span>).</p>
             </div>
 
             <div class="card">
@@ -928,7 +928,7 @@
 
       <!-- SLIDE 13: SUMMARY & Q&A -->
       <section class="slide" data-title="Tổng Kết, Giá Trị Ứng Dụng &amp; Hỏi Đáp (Q&amp;A)"
-        data-note="Tổng kết lại, NutriLens giải quyết trọn vẹn bài toán theo dõi dinh dưỡng chính xác và an toàn lâm sàng nhờ sự kết hợp giữa YOLOv8-seg tích phân thể tích, kiến trúc Microservices Java 21 Kafka CQRS, Hybrid RAG 4 lớp Guardrails và bảo mật Zero-Trust. Xin chân thành cảm ơn sự lắng nghe của Hội đồng và sẵn sàng giải đáp các câu hỏi phản biện.">
+        data-note="Tổng kết lại, NutriLens giải quyết trọn vẹn bài toán theo dõi dinh dưỡng chính xác và an toàn lâm sàng nhờ sự kết hợp giữa YOLOv8-seg quy đổi thể tích khẩu phần theo mật độ riêng, kiến trúc Microservices Java 21 Kafka CQRS, Hybrid RAG 4 lớp Guardrails và bảo mật Zero-Trust. Xin chân thành cảm ơn sự lắng nghe của Hội đồng và sẵn sàng giải đáp các câu hỏi phản biện.">
         <header class="slide-header">
           <div>
             <h2 class="slide-title">Tổng Kết &amp; Trao Đổi (Q&amp;A)</h2>
