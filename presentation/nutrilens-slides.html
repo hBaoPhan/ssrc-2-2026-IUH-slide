@@ -22,7 +22,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="nutrilens-slides.css">
+  <link rel="stylesheet" href="nutrilens-slides.css?v=20261209">
 </head>
 
 <body>
@@ -203,7 +203,8 @@
             <div class="card stack-sm">
               <span class="step-badge">02</span>
               <h3 class="card-title">Thể Tích &amp; Lâm Sàng</h3>
-              <p class="card-text">Quy đổi thể tích khẩu phần chuẩn <span class="mono">V (cm³)</span> theo từng thực thể,
+              <p class="card-text">Quy đổi thể tích khẩu phần chuẩn <span class="mono">V (cm³)</span> theo từng thực
+                thể,
                 nhân mật độ riêng <span class="mono">ρ</span> ra khối lượng, kết hợp Mifflin-St Jeor, WHO <span
                   class="mono">g/kg</span> &amp; lọc bệnh lý.
               </p>
@@ -344,8 +345,10 @@
         <header class="slide-header">
           <div>
             <h2 class="slide-title">Toán Học Thể Tích, Sinh Lý &amp; An Toàn Lâm Sàng</h2>
-            <p class="slide-subtitle">Từ thực thể nhận diện → thể tích khẩu phần <span class="mono">cm³</span> → khối lượng
-              <span class="mono">gam</span> → cá nhân hóa mục tiêu &amp; rào cản bệnh lý</p>
+            <p class="slide-subtitle">Từ thực thể nhận diện → thể tích khẩu phần <span class="mono">cm³</span> → khối
+              lượng
+              <span class="mono">gam</span> → cá nhân hóa mục tiêu &amp; rào cản bệnh lý
+            </p>
           </div>
           <span class="slide-badge">Trụ cột 02 • Domain Science</span>
         </header>
@@ -500,7 +503,7 @@
 
         <div class="slide-body">
           <div class="split-50-50">
-            <div class="card stack-sm" style="justify-content:space-between;">
+            <div class="card stack-md">
               <div>
                 <h3 class="card-title">3 Schema Độc Lập &amp; Toàn Vẹn Nghiệp Vụ</h3>
                 <table class="mini-table" style="margin-top:8px;">
@@ -546,10 +549,9 @@
             </div>
 
             <div class="card stack-md">
-              <h3 class="card-title">Lưu Trữ Hội Thoại NutriBot 2 Tầng (Two-Tier)</h3>
+              <h3 class="card-title">Lưu Trữ Hội Thoại NutriBot 2 Tầng &amp; Read Model</h3>
               <div class="tier-flow">
-                <div class="tier-node"
-                  style="background-color:var(--surface-teal-soft); border-color:var(--border-teal);">
+                <div class="tier-node tier-node-hot">
                   <div>
                     <div class="card-title" style="font-size:14.5px; margin-bottom:2px;">Tầng L1: Redis Memory Cache
                     </div>
@@ -558,23 +560,25 @@
                   </div>
                   <span class="pill pill-teal mono">HOT CACHE</span>
                 </div>
-                <div class="tier-arrow">Write-Through Persistence + Rolling Summary (ngưỡng 6 cặp hội thoại)</div>
+                <div class="tier-arrow">↓ Write-Through Persistence + Rolling Summary (ngưỡng 6 cặp hội thoại)</div>
                 <div class="tier-node">
                   <div>
                     <div class="card-title" style="font-size:14.5px; margin-bottom:2px;">Tầng L2: MySQL 8.0 Persistence
                     </div>
-                    <p class="card-text">Bảng <span class="mono">chat_sessions</span> &amp; <span
+                    <p class="card-text">Bảng <span class="mono">chat_conversations</span> &amp; <span
                         class="mono">chat_messages</span> phục hồi tức thì khi cache hết hạn.</p>
                   </div>
                   <span class="pill mono">DURABLE DB</span>
                 </div>
-                <div class="tier-node" style="background-color:var(--surface-subtle);">
-                  <div>
-                    <div class="card-title" style="font-size:14.5px; margin-bottom:2px;">CQRS Read Model (Redis)</div>
-                    <p class="card-text">Lưu lịch sử quét gần nhất (<span class="mono">Anti-Repeat</span>) từ Kafka để
-                      trang chủ gợi ý món mới.</p>
+                <div class="tier-divider">
+                  <div class="tier-node tier-node-subtle">
+                    <div>
+                      <div class="card-title" style="font-size:14.5px; margin-bottom:2px;">CQRS Read Model (Redis)</div>
+                      <p class="card-text">Lưu lịch sử quét gần nhất (<span class="mono">Anti-Repeat</span>) từ Kafka để
+                        trang chủ gợi ý món mới.</p>
+                    </div>
+                    <span class="pill">EVENT SYNC</span>
                   </div>
-                  <span class="pill">EVENT SYNC</span>
                 </div>
               </div>
             </div>
@@ -631,7 +635,7 @@
 
           <div class="grid-3">
             <div class="card-subtle">
-              <div class="card-title" style="font-size:14.5px;">Phát Hiện Replay Attack (RFC 9700)</div>
+              <div class="card-title" style="font-size:14.5px;">Phát Hiện Replay Attack</div>
               <p class="card-text">Nếu Refresh Token đã xoay vòng bị gửi lại lần 2, hệ thống đánh dấu xâm nhập và vô
                 hiệu hóa toàn bộ phiên của tài khoản.</p>
             </div>
@@ -1059,7 +1063,7 @@
     </div>
   </div>
 
-  <script src="nutrilens-slides.js"></script>
+  <script src="nutrilens-slides.js?v=20261209"></script>
 </body>
 
 </html>
