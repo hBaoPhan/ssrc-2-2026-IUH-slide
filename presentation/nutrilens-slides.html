@@ -22,7 +22,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="nutrilens-slides.css?v=20261209">
+  <link rel="stylesheet" href="nutrilens-slides.css?v=20261209b">
 </head>
 
 <body>
@@ -35,7 +35,7 @@
 
       <!-- SLIDE 01: COVER -->
       <section class="slide slide-cover is-active" data-title="Trang Bìa — NutriLens Ecosystem"
-        data-note="Chào hội đồng và khán giả. Hôm nay nhóm xin trình bày đề tài NutriLens (AR-NutriLens) — hệ sinh thái nhận diện thực phẩm thông minh, ước lượng thể tích và tư vấn dinh dưỡng an toàn lâm sàng vận hành trên kiến trúc Event-Driven Microservices và tên miền thực tế nutrilen.app.">
+        data-note="[~30 giây]&#10;Em xin kính chào quý thầy cô trong hội đồng và các bạn. Hôm nay, nhóm em xin được giới thiệu đề tài NutriLens — một hệ sinh thái hỗ trợ nhận diện thực phẩm, ước lượng khẩu phần và tư vấn dinh dưỡng cá nhân hóa có cảnh báo bệnh lý.&#10;&#10;Hệ thống của tụi em không chỉ dừng ở một app di động đơn lẻ, mà bao gồm ứng dụng Unity 6 trên điện thoại, cổng quản trị Web Portal tại nutrilen.app, chạy trên nền tảng Spring Boot Microservices kết hợp FastAPI AI. Sau đây em xin đi vào lý do tụi em chọn bài toán này.">
         <div class="cover-hero">
           <div>
             <h1 class="cover-title">Nutri<span>Lens</span></h1>
@@ -106,7 +106,7 @@
 
       <!-- SLIDE 02: PROBLEM STATEMENT -->
       <section class="slide" data-title="Đặt Vấn Đề &amp; Bài Toán Thực Tiễn"
-        data-note="Theo dõi dinh dưỡng cá nhân gặp 3 nút thắt lớn: thứ nhất là nhập tay từng gram nguyên liệu gây mệt mỏi; thứ hai là món Việt mang tính phức hợp cao như Bún Bò Huế hay Cơm Tấm nên khó ước lượng khẩu phần chính xác; thứ ba là các app đếm calo thông thường không cảnh báo khi người dùng có bệnh lý nền như Gout hay dị ứng thực phẩm.">
+        data-note="[~45 giây]&#10;Khi tìm hiểu về các ứng dụng theo dõi calo hiện nay, tụi em nhận thấy người dùng Việt Nam hay bỏ cuộc giữa chừng vì 3 lý do chính:&#10;&#10;1. Nhập tay quá mất thời gian — ăn một bữa cơm mà phải gõ từng món, tự đoán xem bao nhiêu gam thịt, bao nhiêu gam rau thì thường dùng được vài ngày là rất dễ nản.&#10;&#10;2. Bài toán món Việt — đa số các ứng dụng phổ biến hiện nay tối ưu cho đồ ăn phương Tây, còn các món Việt như Bún Bò Huế, Cơm Tấm hay Bánh Cuốn rất ít được hỗ trợ chuẩn, nên tính ra lượng calo dễ bị sai lệch.&#10;&#10;3. Thiếu rào cản an toàn lâm sàng — phần lớn app chỉ cộng trừ calo thuần túy, bỏ qua bệnh lý nền. Một người bị bệnh Gout hay dị ứng hải sản vẫn có thể ăn đủ calo nhưng lại nạp nhầm món chứa nhiều purin hoặc chất gây dị ứng.">
         <header class="slide-header">
           <div>
             <h2 class="slide-title">Đặt Vấn Đề &amp; 3 Nút Thắt Theo Dõi Dinh Dưỡng</h2>
@@ -182,7 +182,7 @@
 
       <!-- SLIDE 03: SOLUTION & 4 PILLARS -->
       <section class="slide" data-title="Giải Pháp &amp; 4 Trụ Cột Hệ Sinh Thái"
-        data-note="Để giải quyết 3 nút thắt trên, NutriLens kết hợp 4 trụ cột liên ngành thành một vòng khép kín: Thị giác máy tính YOLOv8-seg tách từng đối tượng; Hình học thể tích &amp; sinh lý học quy đổi sang gam, calo và cảnh báo bệnh lý; Nền tảng Event-Driven Microservices đồng bộ tức thì; và Hybrid RAG NutriBot tư vấn cá nhân hóa có kiểm soát Guardrails.">
+        data-note="[~40 giây]&#10;Từ 3 nút thắt đó, tụi em xây dựng NutriLens dựa trên 4 trụ cột công nghệ kết nối khép kín với nhau:&#10;&#10;• 01 — Thị giác máy tính YOLOv8-seg để quét và tách riêng từng món ăn trên đĩa.&#10;• 02 — Tầng Quy đổi thể tích &amp; Lâm sàng chuyển món nhận diện được sang khối lượng, calo, phút vận động và đối chiếu bệnh lý nền.&#10;• 03 — Kiến trúc Microservices kết hợp Kafka CQRS giúp hệ thống đồng bộ mượt mà giữa app di động và cổng quản trị web.&#10;• 04 — Trợ lý ảo Hybrid RAG NutriBot có 4 lớp bảo vệ Guardrails để tư vấn thực đơn an toàn.&#10;&#10;Em xin đi nhanh qua từng trụ cột để thầy cô dễ hình dung cách hệ thống vận hành bên dưới.">
         <header class="slide-header">
           <div>
             <h2 class="slide-title">Giải Pháp Toàn Diện: 4 Trụ Cột Liên Ngành</h2>
@@ -246,7 +246,7 @@
 
       <!-- SLIDE 04: PILLAR 01 — COMPUTER VISION YOLOV8-SEG -->
       <section class="slide" data-title="Trụ Cột 01: Thị Giác Máy Tính (YOLOv8-seg)"
-        data-note="Bắt đầu từ Trụ cột 01 — Thị giác Máy tính: mô hình YOLOv8-seg sử dụng các Prototype Masks theo kiến trúc YOLACT để phân đoạn từng thực thể món ăn riêng biệt (ví dụ đếm được 2 quả trứng trên cùng một đĩa). Hệ thống hiện nhận diện đồng thời 30 lớp thực phẩm gồm 14 món ăn truyền thống Việt Nam và 16 món/nguyên liệu Eat Clean, kết hợp Early-Exit Rotation Check và Repeat Factor Sampling (RFS) để cân bằng độ nhạy cho các món ít mẫu.">
+        data-note="[~50 giây]&#10;Bắt đầu với trụ cột đầu tiên là nhận diện món ăn. Thay vì chỉ vẽ một khung hình chữ nhật thô quanh tô thức ăn, tụi em dùng YOLOv8-seg với cơ chế Prototype Masks của YOLACT để bám sát đường viền từng thành phần và đếm được số lượng nhiều đối tượng cùng lúc — ví dụ trên đĩa có 2 quả trứng luộc thì hệ thống gom đúng thành 2x Trứng Gà Luộc.&#10;&#10;Như bảng bên phải thầy cô thấy, mô hình hiện nhận diện được 30 lớp thực phẩm, chia làm 2 nhóm rất gần gũi với thói quen ăn uống hằng ngày: 14 món ăn truyền thống Việt Nam (Phở Bò, Bún Bò Huế, Bánh Mì, Cơm Tấm...) và 16 món/nguyên liệu Eat Clean (Ức gà áp chảo, Bông cải xanh, Khoai lang luộc...).&#10;&#10;Ngoài ra, trên điện thoại người dùng hay cầm máy chụp nghiêng góc nên tụi em bổ sung Early-Exit Rotation Check để tự kiểm tra bù góc xoay ảnh, kết hợp kỹ thuật cân bằng mẫu RFS giúp các món ít ảnh mẫu vẫn giữ được độ nhạy ổn định.">
         <header class="slide-header">
           <div>
             <h2 class="slide-title">Thị Giác Máy Tính <span class="mono">YOLOv8-seg</span>: 14 Món Việt + 16 Eat Clean
@@ -341,7 +341,7 @@
 
       <!-- SLIDE 05: PILLAR 02 — VOLUMETRIC MATH & CLINICAL NUTRITION -->
       <section class="slide" data-title="Trụ Cột 02: Thể Tích, Sinh Lý &amp; An Toàn Lâm Sàng"
-        data-note="Tiếp theo là Trụ cột 02 — Thể tích và Lâm sàng: từ các thực thể món ăn được YOLOv8-seg nhận diện, ứng dụng đối chiếu danh mục chuẩn để lấy thể tích khẩu phần cm³, nhân hệ số khẩu phần người dùng điều chỉnh và nhân với khối lượng riêng ρ (lưu trong Nutrition DB cho từng món như 0.95 hoặc 1.05 g/cm³) để ra khối lượng gram và năng lượng chính xác. Song song đó, hệ thống tính BMR/TDEE bằng phương trình Mifflin-St Jeor, phân bổ đạm g/kg chuẩn WHO, quy đổi phút vận động METs và kích hoạt cảnh báo bệnh lý nền.">
+        data-note="[~55 giây]&#10;Nhận diện được tên món rồi, bước tiếp theo là làm sao quy ra đúng gam, đúng calo và đưa ra cảnh báo sức khỏe.&#10;&#10;1. Với mỗi mã món foodCode AI trả về, ứng dụng đối chiếu CSDL để lấy thể tích khẩu phần chuẩn (serving_volume_cm3), nhân với hệ số khẩu phần người dùng tự kéo điều chỉnh trên màn hình, rồi nhân tiếp với mật độ riêng ρ đặc trưng của từng món. Ví dụ một tô Bún Bò Huế 409 cm³ nhân mật độ riêng sẽ ra khoảng 450 gam.&#10;&#10;2. Ngay từ lúc tạo tài khoản qua 4 bước Onboarding, hệ thống dùng công thức Mifflin-St Jeor tự tính BMR và TDEE theo chiều cao, cân nặng, mức vận động và mục tiêu tăng hay giảm cân.&#10;&#10;3. Lượng đạm tính theo chuẩn WHO (g/kg cân nặng), kèm quy đổi calo sang phút vận động theo hệ số METs — ví dụ tô bún này tương đương chạy bộ 54 phút hoặc đi bộ 108 phút, nhìn vào rất trực quan.&#10;&#10;4. Rào cản bệnh lý nền &amp; dị ứng: ngay khi quét xong, hệ thống tự đối soát hồ sơ sức khỏe. Nếu người dùng khai báo bị Gout mà quét Bún Bò Huế có nước hầm xương, thịt đỏ giàu Purin thì cảnh báo đỏ sẽ hiện lên ngay lập tức.">
         <header class="slide-header">
           <div>
             <h2 class="slide-title">Toán Học Thể Tích, Sinh Lý &amp; An Toàn Lâm Sàng</h2>
@@ -421,7 +421,7 @@
 
       <!-- SLIDE 06: PILLAR 03A — DISTRIBUTED ARCHITECTURE -->
       <section class="slide" data-title="Trụ Cột 03: Kiến Trúc Event-Driven Microservices"
-        data-note="Chuyển sang Trụ cột 03 — Nền tảng Microservices, Dữ liệu và Bảo mật: Caddy 2.8 lo Auto-HTTPS cho nutrilen.app và api.nutrilen.app; Spring Cloud Gateway làm điểm gác xác thực JWT, Blacklist Redis và Rate Limiting; 4 dịch vụ Spring Boot chạy Java 21 Virtual Threads kết nối nội bộ qua LoadBalanced RestClient (bọc Resilience4j Circuit Breaker) và đồng bộ trạng thái qua Apache Kafka 3.8 KRaft; toàn bộ dấu vết đi qua Zipkin 3.">
+        data-note="[~1 phút 10 giây — Bấm vào ảnh sơ đồ bên phải để phóng to nếu cần trình bày rõ từng tầng]&#10;Chuyển sang trụ cột thứ ba về kiến trúc hệ thống. Để các phần nghiệp vụ không dẫm chân lên nhau và dễ mở rộng về sau, tụi em tách backend theo mô hình Event-Driven Microservices.&#10;&#10;Nhìn từ trên xuống dưới trên sơ đồ:&#10;• Tầng 1: 2 ứng dụng người dùng cuối là App di động Unity 6 và Admin Web Portal ReactJS.&#10;• Tầng 2: Caddy 2.8 lo chứng chỉ HTTPS tự động cho nutrilen.app và api.nutrilen.app. Toàn bộ request đều qua Spring Cloud API Gateway — chốt gác kiểm tra JWT, đối chiếu Redis Blacklist và giới hạn lưu lượng Token Bucket, đồng thời định tuyến nội bộ nhờ Eureka.&#10;• Tầng 3: 4 microservice Spring Boot (auth, nutrition, meal, recommendation) chạy Java 21 Virtual Threads để xử lý song song nhẹ nhàng khi chờ I/O, đi kèm dịch vụ FastAPI AI riêng cho YOLO và Chatbot. Các lời gọi đồng bộ qua RestClient đều được bọc Resilience4j Circuit Breaker để tránh lỗi dây chuyền.&#10;• Tầng 4: Mỗi service dùng DB MySQL riêng, kết hợp Apache Kafka 3.8 KRaft phát sự kiện sau khi DB commit (AFTER_COMMIT) để đồng bộ sang Redis Read Model, giúp gợi ý món ăn đọc cực nhanh.&#10;[Bấm Esc để đóng phóng to sơ đồ]">
         <header class="slide-header">
           <div>
             <h2 class="slide-title">Kiến Trúc Phân Tán Event-Driven Microservices</h2>
@@ -491,7 +491,7 @@
 
       <!-- SLIDE 07: PILLAR 03B — DISTRIBUTED DATA & TWO-TIER STORAGE -->
       <section class="slide" data-title="Trụ Cột 03: Dữ Liệu Phân Tán &amp; Lưu Trữ Đa Tầng"
-        data-note="Trong Trụ cột 03, mỗi microservice sở hữu schema MySQL 8.0 độc lập hoàn toàn qua Flyway. Ở nghiệp vụ bữa ăn, hệ thống lưu Immutable Snapshot để tránh lịch sử người dùng bị biến dạng nếu admin chỉnh sửa thông số món ăn về sau, kết hợp Atomic Upsert cho bảng nước uống. Đối với Chatbot NutriBot, dữ liệu hội thoại lưu 2 tầng: Redis L1 TTL 24 giờ đạt tốc độ dưới 1 mili-giây và MySQL L2 để lưu trữ dài hạn.">
+        data-note="[~50 giây]&#10;Nói sâu hơn một chút về cách tụi em tổ chức dữ liệu.&#10;&#10;Ở cột bên trái, 3 nghiệp vụ chính được tách thành 3 schema MySQL độc lập (nutrilens_auth, nutrilens_nutrition, nutrilens_meal) và quản lý cấu trúc hoàn toàn bằng Flyway để deploy không bị lệch bảng. Có 2 kỹ thuật rất thực tế ở đây:&#10;• Immutable Snapshot: đóng băng lượng calo tại thời điểm ăn để sau này Admin có sửa công thức món thì lịch sử cũ của người dùng vẫn không bị sai lệch.&#10;• Atomic Upsert: dùng ON DUPLICATE KEY UPDATE cho bảng uống nước để tránh lỗi cộng đè nếu người dùng bấm +250ml liên tục nhiều lần.&#10;&#10;Ở cột bên phải là lưu hội thoại NutriBot 2 tầng: tầng nóng L1 trên Redis giữ ngữ cảnh 24h cho tốc độ đọc dưới 1ms, ghi đồng thời xuống tầng bền vững L2 trên MySQL (chat_conversations &amp; chat_messages) kèm tóm tắt cuốn chiếu sau 6 cặp hội thoại. Phía dưới là CQRS Read Model trên Redis nhận sự kiện từ Kafka để nhớ các món vừa ăn gần đây, giúp trang chủ gợi ý món mới không bị lặp.">
         <header class="slide-header">
           <div>
             <h2 class="slide-title">Tổ Chức Dữ Liệu Phân Tán &amp; Lưu Trữ Đa Tầng</h2>
@@ -594,7 +594,7 @@
 
       <!-- SLIDE 08: PILLAR 03C — ZERO-TRUST SECURITY -->
       <section class="slide" data-title="Trụ Cột 03: Bảo Mật Zero-Trust &amp; Kiểm Toán Phiên"
-        data-note="Hoàn thiện lớp bảo vệ cho Trụ cột 03 là mô hình Zero-Trust đầy đủ: API Gateway kiểm tra chữ ký Access JWT, đối soát Redis Blacklist bằng mã định danh jti và áp Token Bucket Rate Limiting. Ở tầng Auth Service, Refresh Token được xoay vòng theo từng lần dùng và băm SHA-256 trong CSDL; nếu phát hiện tái sử dụng token cũ (Replay Attack theo RFC 9700) hay người dùng đổi mật khẩu, toàn bộ phiên trên mọi thiết bị bị thu hồi tức thì và ghi nhận vào login_audit_logs.">
+        data-note="[~50 giây]&#10;Vì hệ thống lưu hồ sơ sức khỏe và bệnh lý cá nhân nên phần bảo mật được tụi em làm khá chặt theo hướng Zero-Trust qua 4 lớp liên tiếp:&#10;&#10;1. Xác thực 2 Token: cấp Access JWT ngắn hạn đi kèm Refresh Token xoay vòng băm SHA-256 trong DB và gắn tên thiết bị (X-Device-Name).&#10;2. Gateway bảo vệ: kiểm chữ ký HMAC-SHA256, đối chiếu jti trong Redis Blacklist (đăng xuất là vô hiệu ngay) và chặn spam bằng Token Bucket Rate Limit.&#10;3. RBAC &amp; Anti-IDOR: cưỡng chế quyền ROLE_ADMIN ở Web Portal; dịch vụ bên trong chỉ tin tiêu đề X-Auth-User-Id đã được Gateway xác thực nên không thể sửa ID để xem trộm nhật ký người khác.&#10;4. Kiểm toán &amp; Thu hồi: mọi sự kiện ghi vết vào login_audit_logs. Nếu phát hiện Refresh Token cũ bị dùng lại (Replay Attack), hệ thống lập tức hủy toàn bộ phiên của tài khoản đó. Admin cũng có thể thu hồi phiên từ xa theo IP/thiết bị, kết hợp @Valid và DOMPurify chống XSS.">
         <header class="slide-header">
           <div>
             <h2 class="slide-title">Bảo Mật Zero-Trust, Xác Thực &amp; Kiểm Toán Phiên</h2>
@@ -661,7 +661,7 @@
 
       <!-- SLIDE 09: PILLAR 04 — HYBRID RAG NUTRIBOT & GUARDRAILS -->
       <section class="slide" data-title="Trụ Cột 04: Hybrid RAG NutriBot &amp; 4 Lớp Guardrails"
-        data-note="Khép lại 4 trụ cột là Trụ cột 04 — Trợ lý Hybrid RAG NutriBot: kết hợp đọc ngữ cảnh thời gian thực (mục tiêu TDEE, lượng nước và các bữa đã ăn trong ngày) với truy xuất nhanh kho tri thức dinh dưỡng lâm sàng cùng danh mục 30 món sống đã lọc sạch thành phần gây dị ứng. Toàn bộ luồng xử lý đi qua 4 lớp Guardrails kiểm soát đầu vào/đầu ra và có cơ chế dự phòng Multi-Model Failover + Offline Synthesizer đảm bảo không gián đoạn.">
+        data-note="[~55 giây — Có thể bấm phóng to sơ đồ bên phải]&#10;Mảnh ghép cuối cùng trong 4 trụ cột là trợ lý dinh dưỡng Hybrid RAG NutriBot. Khác với gọi thẳng LLM thông thường dễ trả lời chung chung hoặc bịa số liệu, luồng xử lý đi qua 4 chặng rõ ràng:&#10;&#10;1. 4 lớp Input Guardrails: chặn Prompt Injection, chặn câu hỏi ngoài phạm vi dinh dưỡng và phát hiện tình huống cấp cứu y tế để không tư vấn bừa.&#10;2. Truy xuất song song (Hybrid Retrieval): một nhánh đọc Live Context trong ngày của chính người dùng (TDEE, calo còn lại, nước, bệnh lý); nhánh còn lại tra kho tri thức lâm sàng dưới 5ms cùng danh mục 30 món sống trong CSDL đã lọc sạch món gây dị ứng (tự làm mới ngay qua Redis khi Admin sửa món).&#10;3. Bộ nhớ 2 tầng &amp; Rolling Summary: ghép ngữ cảnh hội thoại gọn gàng trước khi gọi mô hình.&#10;4. Google Gemini Multi-Model Failover có Circuit Breaker: nếu mất mạng hay hết hạn mức API thì tự chuyển sang Offline Clinical Synthesizer chạy quy tắc y khoa cục bộ để trợ lý luôn hoạt động an toàn.&#10;[Bấm Esc nếu đang phóng to]">
         <header class="slide-header">
           <div>
             <h2 class="slide-title">Trợ Lý Hybrid RAG &amp; 4 Lớp Guardrails</h2>
@@ -724,7 +724,7 @@
 
       <!-- SLIDE 10: UNITY MOBILE CLIENT PART 1 -->
       <section class="slide" data-title="Unity 6 Mobile Client — Phần 1: Quét &amp; Lâm Sàng"
-        data-note="Chuyển sang hình ảnh sản phẩm thực tế trên Unity 6 Mobile Client. Từ trái sang phải: Luồng Onboarding 4 bước đo sinh trắc và tự trả về báo cáo BMR/TDEE/Macro cá nhân hóa; Trang chủ Dashboard hiển thị đồng hồ calo, chuỗi ngày Streak, thanh uống nước; và điểm nhấn Camera Quét 1:1 nhận diện tô Bún Bò Huế đạt 90% độ tin cậy, ước lượng 409 cm³ (450g, 540 kcal) kèm khung cảnh báo Bệnh Gout ngay trên màn hình.">
+        data-note="[~45 giây]&#10;Vừa rồi là kiến trúc bên dưới, còn từ Slide 10 đến 12 là ảnh chụp chạy thực tế của sản phẩm.&#10;&#10;Trên ứng dụng di động Unity 6, đi từ trái sang phải:&#10;• Luồng Onboarding 4 bước rất trực quan: người dùng kéo thước chọn cân nặng 65.0 kg, app tính ngay BMI 22.5 và trả về báo cáo BMR 1,593, TDEE 2,468 kcal cùng định mức Đạm – Tinh bột – Béo theo chuẩn WHO.&#10;• Hình thứ ba là Dashboard trung tâm gom gọn đồng hồ calo đã nạp (1,190 kcal), chuỗi ngày Streak, thanh uống nước và gợi ý món tiếp theo ngay trên một màn hình.&#10;• Nổi bật nhất là hình ngoài cùng bên phải — Camera quét món ăn: khi đưa máy vào tô Bún Bò Huế, hệ thống nhận diện độ tin cậy 90%, ước lượng 409 cm³ tương đương 540 kcal và lập tức bật khung cảnh báo bệnh Gout nhắc lượng Purin trước khi người dùng bấm lưu.">
         <header class="slide-header">
           <div>
             <h2 class="slide-title">Unity 6 Mobile Client (1/2): Sinh Trắc &amp; Quét Lâm Sàng</h2>
@@ -793,7 +793,7 @@
 
       <!-- SLIDE 11: UNITY MOBILE CLIENT PART 2 -->
       <section class="slide" data-title="Unity 6 Mobile Client — Phần 2: Theo dõi &amp; NutriBot"
-        data-note="Ở phần 2 của ứng dụng di động: Nhật ký hàng ngày hiển thị các bữa đã lưu kèm vector icons sắc nét; Báo cáo tuần tổng hợp biểu đồ 7 ngày đối chiếu ngưỡng TDEE; Hồ sơ cá nhân gắn nhãn đỏ Bệnh lý nền Gout cùng các nút tự quản lý bảo mật tài khoản; và Trợ lý AI NutriBot lên thực đơn 3 bữa ngày mai 2,185 kcal an toàn tuyệt đối cho bệnh Gout.">
+        data-note="[~40 giây]&#10;Tiếp theo là 4 màn hình theo dõi và tư vấn hằng ngày trên app di động:&#10;• Nhật ký bữa ăn phân theo Sáng – Trưa – Tối với icon món ăn rõ ràng.&#10;• Thống kê tuần (Insights) vẽ biểu đồ 7 ngày đối chiếu trực tiếp với đường mục tiêu TDEE (2,204 kcal) để người dùng thấy ngay mình đang ăn dư hay thiếu.&#10;• Hồ sơ cá nhân hiển thị rõ thẻ bệnh lý Gout (BMI 17.1), chuỗi ngày duy trì và các chức năng tự cập nhật tên/email, đổi mật khẩu.&#10;• Màn hình trò chuyện với NutriBot: khi nhờ gợi ý thực đơn 3 bữa, trợ lý tự tính tổng năng lượng sát mức 2,185 / 2,204 kcal và chủ động chọn các món an toàn cho người bị Gout.">
         <header class="slide-header">
           <div>
             <h2 class="slide-title">Unity 6 Mobile Client (2/2): Theo Dõi &amp; NutriBot</h2>
@@ -858,7 +858,7 @@
 
       <!-- SLIDE 12: WEB ADMIN PORTAL -->
       <section class="slide" data-title="Cổng Quản Trị: ReactJS NutriLens Admin Web Portal"
-        data-note="Cổng quản trị NutriLens Admin Web Portal vận hành thực tế tại nutrilen.app. Bấm trực tiếp từng tab bên trái để xem toàn màn hình sắc nét: Admin Access Gate bảo vệ ROLE_ADMIN, Tổng quan KPI (10 người dùng, 22 lượt quét, độ tin cậy YOLOv8 95.5%), Quản lý Tài khoản, Phiên đang hoạt động &amp; Nhật ký đăng nhập, CSDL mật độ ρ 30 món ăn, Nhật ký bữa ăn, Tab Lời khuyên dinh dưỡng và Trợ lý AI trả lời trực tiếp.">
+        data-note="[~55 giây — Vừa nói vừa click nhanh 3–4 tab tiêu biểu: Tab 1 → Tab 2 → Tab 5 → Tab 7]&#10;Song song với app di động là cổng quản trị NutriLens Admin Web Portal đang chạy thực tế tại nutrilen.app, gồm 10 màn hình chức năng:&#10;• [Tab 1] Trước hết là cổng Admin Access Gate khóa chặt truy cập chỉ cho tài khoản ROLE_ADMIN.&#10;• [Tab 2] Vào bên trong là bảng Tổng quan KPI: hiển thị số người dùng, 22 lượt quét, độ tin cậy trung bình YOLOv8 đạt 95.5% trên 30 món ăn.&#10;• [Tab 5 &amp; 6] Ở mảng bảo mật, Admin xem được danh sách Phiên đang hoạt động theo IP, thiết bị Android hay Web, bấm Thu hồi phiên từ xa và tra cứu Nhật ký đăng nhập (41 bản ghi chi tiết).&#10;• [Tab 7–10] Ngoài ra, quản trị viên có thể cập nhật CSDL món ăn kèm mật độ riêng ρ, hậu kiểm Nhật ký bữa ăn, quản lý Lời khuyên dinh dưỡng và dùng thử Chuyên gia AI ngay trên web.">
         <header class="slide-header">
           <div>
             <h2 class="slide-title">Cổng Quản Trị: NutriLens Admin Web Portal</h2>
@@ -932,7 +932,7 @@
 
       <!-- SLIDE 13: SUMMARY & Q&A -->
       <section class="slide" data-title="Tổng Kết, Giá Trị Ứng Dụng &amp; Hỏi Đáp (Q&amp;A)"
-        data-note="Tổng kết lại, NutriLens giải quyết trọn vẹn bài toán theo dõi dinh dưỡng chính xác và an toàn lâm sàng nhờ sự kết hợp giữa YOLOv8-seg quy đổi thể tích khẩu phần theo mật độ riêng, kiến trúc Microservices Java 21 Kafka CQRS, Hybrid RAG 4 lớp Guardrails và bảo mật Zero-Trust. Xin chân thành cảm ơn sự lắng nghe của Hội đồng và sẵn sàng giải đáp các câu hỏi phản biện.">
+        data-note="[~30 giây]&#10;Tổng kết lại, qua đề tài NutriLens, nhóm em đã hoàn thiện trọn vẹn một hệ thống từ ứng dụng di động, cổng quản trị web cho tới hạ tầng AI và Microservices chạy thực tế tại nutrilen.app, giải quyết tốt 3 điểm cốt lõi:&#10;• Nhận diện 30 món Việt &amp; Eat Clean quy đổi sát thực tế theo mật độ riêng ρ.&#10;• Kiến trúc 6 dịch vụ phân tán đồng bộ nhanh qua Kafka KRaft và Redis L1.&#10;• Bảo mật Zero-Trust cùng 4 lớp Guardrails an toàn lâm sàng.&#10;&#10;Phần trình bày của nhóm em xin phép kết thúc tại đây. Em rất cảm ơn quý thầy cô và các bạn đã lắng nghe, và nhóm em xin sẵn sàng tiếp nhận các câu hỏi phản biện ạ.">
         <header class="slide-header">
           <div>
             <h2 class="slide-title">Tổng Kết &amp; Trao Đổi (Q&amp;A)</h2>

@@ -1004,9 +1004,9 @@ body {
   position: fixed;
   right: 18px;
   bottom: 64px;
-  width: 440px;
+  width: 480px;
   max-width: calc(100vw - 36px);
-  max-height: 46vh;
+  max-height: 54vh;
   background-color: #0f172a;
   color: #f8fafc;
   border: 1px solid #334155;
@@ -1039,10 +1039,11 @@ body {
 
 .notes-body {
   font-size: 13.5px;
-  line-height: 1.58;
+  line-height: 1.62;
   color: #e2e8f0;
+  white-space: pre-line;
   overflow-y: auto;
-  padding-right: 4px;
+  padding-right: 6px;
 }
 
 /* Grid Overview Modal */
